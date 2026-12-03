@@ -1,0 +1,8 @@
+build/
+Debug/
+Release/
+*.launch
+esp32c3/.pio/
+esp32c3/.vscode/
+esp32c3/include/secrets.h
+__pycache__/
