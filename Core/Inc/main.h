@@ -49,6 +49,8 @@ extern "C" {
 
 /* USER CODE END EM */
 
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
+
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
 
@@ -86,10 +88,11 @@ void Error_Handler(void);
 #define ARD_D0_GPIO_Port GPIOA
 #define ARD_D10_Pin GPIO_PIN_2
 #define ARD_D10_GPIO_Port GPIOA
-#define ARD_D4_Pin GPIO_PIN_3
-#define ARD_D4_GPIO_Port GPIOA
-#define ARD_D7_Pin GPIO_PIN_4
-#define ARD_D7_GPIO_Port GPIOA
+#define ENC_DT_Pin GPIO_PIN_3
+#define ENC_DT_GPIO_Port GPIOA
+#define ENC_CLK_Pin GPIO_PIN_4
+#define ENC_CLK_GPIO_Port GPIOA
+#define ENC_CLK_EXTI_IRQn EXTI4_IRQn
 #define ARD_D13_Pin GPIO_PIN_5
 #define ARD_D13_GPIO_Port GPIOA
 #define ARD_D12_Pin GPIO_PIN_6
@@ -100,12 +103,14 @@ void Error_Handler(void);
 #define ARD_A1_GPIO_Port GPIOC
 #define ARD_A0_Pin GPIO_PIN_5
 #define ARD_A0_GPIO_Port GPIOC
-#define ARD_D3_Pin GPIO_PIN_0
-#define ARD_D3_GPIO_Port GPIOB
-#define ARD_D6_Pin GPIO_PIN_1
-#define ARD_D6_GPIO_Port GPIOB
-#define ARD_D8_Pin GPIO_PIN_2
-#define ARD_D8_GPIO_Port GPIOB
+#define BUZZER_Pin GPIO_PIN_0
+#define BUZZER_GPIO_Port GPIOB
+#define BTN_TAKEN_Pin GPIO_PIN_1
+#define BTN_TAKEN_GPIO_Port GPIOB
+#define BTN_TAKEN_EXTI_IRQn EXTI1_IRQn
+#define ENC_SW_Pin GPIO_PIN_2
+#define ENC_SW_GPIO_Port GPIOB
+#define ENC_SW_EXTI_IRQn EXTI2_IRQn
 #define DFSDM1_DATIN2_Pin GPIO_PIN_7
 #define DFSDM1_DATIN2_GPIO_Port GPIOE
 #define ISM43362_RST_Pin GPIO_PIN_8
@@ -151,9 +156,9 @@ void Error_Handler(void);
 #define USB_OTG_FS_PWR_EN_EXTI_IRQn EXTI15_10_IRQn
 #define SPBTLE_RF_SPI3_CSN_Pin GPIO_PIN_13
 #define SPBTLE_RF_SPI3_CSN_GPIO_Port GPIOD
-#define ARD_D2_Pin GPIO_PIN_14
-#define ARD_D2_GPIO_Port GPIOD
-#define ARD_D2_EXTI_IRQn EXTI15_10_IRQn
+#define MCP_INT_Pin GPIO_PIN_14
+#define MCP_INT_GPIO_Port GPIOD
+#define MCP_INT_EXTI_IRQn EXTI15_10_IRQn
 #define HTS221_DRDY_EXTI15_Pin GPIO_PIN_15
 #define HTS221_DRDY_EXTI15_GPIO_Port GPIOD
 #define HTS221_DRDY_EXTI15_EXTI_IRQn EXTI15_10_IRQn
@@ -181,8 +186,8 @@ void Error_Handler(void);
 #define SYS_JTMS_SWDIO_GPIO_Port GPIOA
 #define SYS_JTCK_SWCLK_Pin GPIO_PIN_14
 #define SYS_JTCK_SWCLK_GPIO_Port GPIOA
-#define ARD_D9_Pin GPIO_PIN_15
-#define ARD_D9_GPIO_Port GPIOA
+#define WS2812_DIN_Pin GPIO_PIN_15
+#define WS2812_DIN_GPIO_Port GPIOA
 #define INTERNAL_SPI3_SCK_Pin GPIO_PIN_10
 #define INTERNAL_SPI3_SCK_GPIO_Port GPIOC
 #define INTERNAL_SPI3_MISO_Pin GPIO_PIN_11
