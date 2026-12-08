@@ -11,7 +11,7 @@ static uint32_t press_count;
 
 static uint8_t read_raw(void)
 {
-  return HAL_GPIO_ReadPin(BTN_TAKEN_GPIO_Port, BTN_TAKEN_Pin) == GPIO_PIN_RESET;
+  return HAL_GPIO_ReadPin(BUTTON_EXTI13_GPIO_Port, BUTTON_EXTI13_Pin) == GPIO_PIN_RESET;
 }
 
 void button_init(void)
@@ -41,6 +41,6 @@ void button_poll(void)
 
 void button_printInfo(void)
 {
-  printf("[BUTTON D6/PB1] %s  presses=%lu\r\n",
+  printf("[BUTTON USER/PC13] %s  presses=%lu\r\n",
          stable_pressed ? "PRESSED" : "released", (unsigned long)press_count);
 }

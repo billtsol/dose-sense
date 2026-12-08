@@ -1,0 +1,290 @@
+#include "st7735.h"
+#include <stdio.h>
+
+/* Command codes: ST7735 datasheet, chapter 10 */
+#define CMD_SWRESET  0x01u
+#define CMD_SLPOUT   0x11u
+#define CMD_NORON    0x13u
+#define CMD_INVOFF   0x20u
+#define CMD_DISPON   0x29u
+#define CMD_CASET    0x2Au
+#define CMD_RASET    0x2Bu
+#define CMD_RAMWR    0x2Cu
+#define CMD_MADCTL   0x36u
+#define CMD_COLMOD   0x3Au   /* 0x05 = 16 bit/pixel RGB565 */
+#define CMD_FRMCTR1  0xB1u
+#define CMD_FRMCTR2  0xB2u
+#define CMD_FRMCTR3  0xB3u
+#define CMD_INVCTR   0xB4u
+#define CMD_PWCTR1   0xC0u
+#define CMD_PWCTR2   0xC1u
+#define CMD_PWCTR3   0xC2u
+#define CMD_PWCTR4   0xC3u
+#define CMD_PWCTR5   0xC4u
+#define CMD_VMCTR1   0xC5u
+#define CMD_GMCTRP1  0xE0u
+#define CMD_GMCTRN1  0xE1u
+
+/* Datasheet write cycle is >= 66 ns with >= 30 ns high and low. At 120 MHz one NOP is 8.3 ns. */
+#define SCK_DELAY()  do { __NOP(); __NOP(); __NOP(); __NOP(); } while (0)
+
+/* Classic 5x7 font, ASCII 0x20..0x7E, one byte per column, bit 0 = top row. */
+static const uint8_t font5x7[95][5] = {
+  {0x00,0x00,0x00,0x00,0x00}, {0x00,0x00,0x5F,0x00,0x00}, {0x00,0x07,0x00,0x07,0x00}, {0x14,0x7F,0x14,0x7F,0x14},
+  {0x24,0x2A,0x7F,0x2A,0x12}, {0x23,0x13,0x08,0x64,0x62}, {0x36,0x49,0x56,0x20,0x50}, {0x00,0x05,0x03,0x00,0x00},
+  {0x00,0x1C,0x22,0x41,0x00}, {0x00,0x41,0x22,0x1C,0x00}, {0x08,0x2A,0x1C,0x2A,0x08}, {0x08,0x08,0x3E,0x08,0x08},
+  {0x00,0x50,0x30,0x00,0x00}, {0x08,0x08,0x08,0x08,0x08}, {0x00,0x60,0x60,0x00,0x00}, {0x20,0x10,0x08,0x04,0x02},
+  {0x3E,0x51,0x49,0x45,0x3E}, {0x00,0x42,0x7F,0x40,0x00}, {0x42,0x61,0x51,0x49,0x46}, {0x21,0x41,0x45,0x4B,0x31},
+  {0x18,0x14,0x12,0x7F,0x10}, {0x27,0x45,0x45,0x45,0x39}, {0x3C,0x4A,0x49,0x49,0x30}, {0x01,0x71,0x09,0x05,0x03},
+  {0x36,0x49,0x49,0x49,0x36}, {0x06,0x49,0x49,0x29,0x1E}, {0x00,0x36,0x36,0x00,0x00}, {0x00,0x56,0x36,0x00,0x00},
+  {0x08,0x14,0x22,0x41,0x00}, {0x14,0x14,0x14,0x14,0x14}, {0x00,0x41,0x22,0x14,0x08}, {0x02,0x01,0x51,0x09,0x06},
+  {0x32,0x49,0x79,0x41,0x3E}, {0x7E,0x11,0x11,0x11,0x7E}, {0x7F,0x49,0x49,0x49,0x36}, {0x3E,0x41,0x41,0x41,0x22},
+  {0x7F,0x41,0x41,0x22,0x1C}, {0x7F,0x49,0x49,0x49,0x41}, {0x7F,0x09,0x09,0x09,0x01}, {0x3E,0x41,0x49,0x49,0x7A},
+  {0x7F,0x08,0x08,0x08,0x7F}, {0x00,0x41,0x7F,0x41,0x00}, {0x20,0x40,0x41,0x3F,0x01}, {0x7F,0x08,0x14,0x22,0x41},
+  {0x7F,0x40,0x40,0x40,0x40}, {0x7F,0x02,0x0C,0x02,0x7F}, {0x7F,0x04,0x08,0x10,0x7F}, {0x3E,0x41,0x41,0x41,0x3E},
+  {0x7F,0x09,0x09,0x09,0x06}, {0x3E,0x41,0x51,0x21,0x5E}, {0x7F,0x09,0x19,0x29,0x46}, {0x46,0x49,0x49,0x49,0x31},
+  {0x01,0x01,0x7F,0x01,0x01}, {0x3F,0x40,0x40,0x40,0x3F}, {0x1F,0x20,0x40,0x20,0x1F}, {0x3F,0x40,0x38,0x40,0x3F},
+  {0x63,0x14,0x08,0x14,0x63}, {0x07,0x08,0x70,0x08,0x07}, {0x61,0x51,0x49,0x45,0x43}, {0x00,0x7F,0x41,0x41,0x00},
+  {0x02,0x04,0x08,0x10,0x20}, {0x00,0x41,0x41,0x7F,0x00}, {0x04,0x02,0x01,0x02,0x04}, {0x40,0x40,0x40,0x40,0x40},
+  {0x00,0x01,0x02,0x04,0x00}, {0x20,0x54,0x54,0x54,0x78}, {0x7F,0x48,0x44,0x44,0x38}, {0x38,0x44,0x44,0x44,0x20},
+  {0x38,0x44,0x44,0x48,0x7F}, {0x38,0x54,0x54,0x54,0x18}, {0x08,0x7E,0x09,0x01,0x02}, {0x0C,0x52,0x52,0x52,0x3E},
+  {0x7F,0x08,0x04,0x04,0x78}, {0x00,0x44,0x7D,0x40,0x00}, {0x20,0x40,0x44,0x3D,0x00}, {0x7F,0x10,0x28,0x44,0x00},
+  {0x00,0x41,0x7F,0x40,0x00}, {0x7C,0x04,0x18,0x04,0x78}, {0x7C,0x08,0x04,0x04,0x78}, {0x38,0x44,0x44,0x44,0x38},
+  {0x7C,0x14,0x14,0x14,0x08}, {0x08,0x14,0x14,0x18,0x7C}, {0x7C,0x08,0x04,0x04,0x08}, {0x48,0x54,0x54,0x54,0x20},
+  {0x04,0x3F,0x44,0x40,0x20}, {0x3C,0x40,0x40,0x20,0x7C}, {0x1C,0x20,0x40,0x20,0x1C}, {0x3C,0x40,0x30,0x40,0x3C},
+  {0x44,0x28,0x10,0x28,0x44}, {0x0C,0x50,0x50,0x50,0x3C}, {0x44,0x64,0x54,0x4C,0x44}, {0x00,0x08,0x36,0x41,0x00},
+  {0x00,0x00,0x7F,0x00,0x00}, {0x00,0x41,0x36,0x08,0x00}, {0x10,0x08,0x08,0x10,0x08}
+};
+
+static uint8_t is_ready;
+
+/* All display pins are on GPIOC: BSRR low half sets, high half resets. */
+#define PIN_HIGH(port, pin)  ((port)->BSRR = (uint32_t)(pin))
+#define PIN_LOW(port, pin)   ((port)->BSRR = (uint32_t)(pin) << 16)
+
+static void write_byte(uint8_t b)
+{
+  for (uint8_t i = 0; i < 8; i++)
+  {
+    PIN_LOW(ST7735_SCK_PORT, ST7735_SCK_PIN);
+    if (b & 0x80u) { PIN_HIGH(ST7735_SDA_PORT, ST7735_SDA_PIN); }
+    else           { PIN_LOW(ST7735_SDA_PORT, ST7735_SDA_PIN); }
+    SCK_DELAY();
+    PIN_HIGH(ST7735_SCK_PORT, ST7735_SCK_PIN);   /* display samples SDA here */
+    SCK_DELAY();
+    b <<= 1;
+  }
+}
+
+static void write_cmd(uint8_t cmd)
+{
+  PIN_LOW(ST7735_CS_PORT, ST7735_CS_PIN);
+  PIN_LOW(ST7735_DC_PORT, ST7735_DC_PIN);
+  write_byte(cmd);
+  PIN_HIGH(ST7735_CS_PORT, ST7735_CS_PIN);
+}
+
+static void write_data(const uint8_t *data, uint8_t len)
+{
+  PIN_LOW(ST7735_CS_PORT, ST7735_CS_PIN);
+  PIN_HIGH(ST7735_DC_PORT, ST7735_DC_PIN);
+  for (uint8_t i = 0; i < len; i++)
+  {
+    write_byte(data[i]);
+  }
+  PIN_HIGH(ST7735_CS_PORT, ST7735_CS_PIN);
+}
+
+static void write_cmd_data(uint8_t cmd, const uint8_t *data, uint8_t len)
+{
+  write_cmd(cmd);
+  if (len > 0u)
+  {
+    write_data(data, len);
+  }
+}
+
+static void set_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
+{
+  x0 += ST7735_COL_OFFSET; x1 += ST7735_COL_OFFSET;
+  y0 += ST7735_ROW_OFFSET; y1 += ST7735_ROW_OFFSET;
+  uint8_t col[4] = { (uint8_t)(x0 >> 8), (uint8_t)x0, (uint8_t)(x1 >> 8), (uint8_t)x1 };
+  uint8_t row[4] = { (uint8_t)(y0 >> 8), (uint8_t)y0, (uint8_t)(y1 >> 8), (uint8_t)y1 };
+  write_cmd_data(CMD_CASET, col, 4);
+  write_cmd_data(CMD_RASET, row, 4);
+  write_cmd(CMD_RAMWR);
+}
+
+/* Pixel data stream: CS stays low and D/CX high between set_window() and pixels_end(). */
+static void pixels_begin(void)
+{
+  PIN_LOW(ST7735_CS_PORT, ST7735_CS_PIN);
+  PIN_HIGH(ST7735_DC_PORT, ST7735_DC_PIN);
+}
+
+static void pixel(uint16_t color)
+{
+  write_byte((uint8_t)(color >> 8));
+  write_byte((uint8_t)color);
+}
+
+static void pixels_end(void)
+{
+  PIN_HIGH(ST7735_CS_PORT, ST7735_CS_PIN);
+}
+
+void st7735_init(void)
+{
+  GPIO_InitTypeDef gpio = {0};
+
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  PIN_HIGH(ST7735_CS_PORT, ST7735_CS_PIN);
+  PIN_LOW(ST7735_SCK_PORT, ST7735_SCK_PIN);       /* SPI mode 0: SCK idles low */
+  PIN_HIGH(ST7735_RST_PORT, ST7735_RST_PIN);
+  gpio.Pin   = ST7735_SCK_PIN | ST7735_SDA_PIN | ST7735_DC_PIN | ST7735_RST_PIN | ST7735_CS_PIN;
+  gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+  gpio.Pull  = GPIO_NOPULL;
+  gpio.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  HAL_GPIO_Init(GPIOC, &gpio);
+
+  /* Hardware reset (datasheet 9.16): RESX low >= 10 us, then wait before the first command. */
+  PIN_HIGH(ST7735_RST_PORT, ST7735_RST_PIN);
+  HAL_Delay(10);
+  PIN_LOW(ST7735_RST_PORT, ST7735_RST_PIN);
+  HAL_Delay(10);
+  PIN_HIGH(ST7735_RST_PORT, ST7735_RST_PIN);
+  HAL_Delay(120);
+
+  write_cmd(CMD_SWRESET);
+  HAL_Delay(150);
+  write_cmd(CMD_SLPOUT);
+  HAL_Delay(150);
+
+  /* Frame rate, inversion, power and VCOM: standard values for 1.8" ST7735R/S panels. */
+  write_cmd_data(CMD_FRMCTR1, (const uint8_t[]){0x01, 0x2C, 0x2D}, 3);
+  write_cmd_data(CMD_FRMCTR2, (const uint8_t[]){0x01, 0x2C, 0x2D}, 3);
+  write_cmd_data(CMD_FRMCTR3, (const uint8_t[]){0x01, 0x2C, 0x2D, 0x01, 0x2C, 0x2D}, 6);
+  write_cmd_data(CMD_INVCTR,  (const uint8_t[]){0x07}, 1);
+  write_cmd_data(CMD_PWCTR1,  (const uint8_t[]){0xA2, 0x02, 0x84}, 3);
+  write_cmd_data(CMD_PWCTR2,  (const uint8_t[]){0xC5}, 1);
+  write_cmd_data(CMD_PWCTR3,  (const uint8_t[]){0x0A, 0x00}, 2);
+  write_cmd_data(CMD_PWCTR4,  (const uint8_t[]){0x8A, 0x2A}, 2);
+  write_cmd_data(CMD_PWCTR5,  (const uint8_t[]){0x8A, 0xEE}, 2);
+  write_cmd_data(CMD_VMCTR1,  (const uint8_t[]){0x0E}, 1);
+  write_cmd(CMD_INVOFF);
+  write_cmd_data(CMD_MADCTL,  (const uint8_t[]){ST7735_MADCTL}, 1);
+  write_cmd_data(CMD_COLMOD,  (const uint8_t[]){0x05}, 1);
+  write_cmd_data(CMD_GMCTRP1, (const uint8_t[]){0x02, 0x1C, 0x07, 0x12, 0x37, 0x32, 0x29, 0x2D,
+                                                0x29, 0x25, 0x2B, 0x39, 0x00, 0x01, 0x03, 0x10}, 16);
+  write_cmd_data(CMD_GMCTRN1, (const uint8_t[]){0x03, 0x1D, 0x07, 0x06, 0x2E, 0x2C, 0x29, 0x2D,
+                                                0x2E, 0x2E, 0x37, 0x3F, 0x00, 0x00, 0x02, 0x10}, 16);
+  write_cmd(CMD_NORON);
+  HAL_Delay(10);
+
+  st7735_fillScreen(ST7735_BLACK);                /* clear the RAM before the panel is switched on */
+  write_cmd(CMD_DISPON);
+  HAL_Delay(100);
+  is_ready = 1u;
+
+  /* Test screen */
+  st7735_drawString(10, 10, "DoseSense", ST7735_WHITE, ST7735_BLACK, 2);
+  st7735_drawString(10, 40, "ST7735 OK", ST7735_GREEN, ST7735_BLACK, 2);
+  st7735_drawString(10, 70, "128x160 TFT", ST7735_CYAN, ST7735_BLACK, 1);
+  st7735_drawString(10, 82, "4-wire SPI", ST7735_YELLOW, ST7735_BLACK, 1);
+  st7735_fillRect(10, 100, 36, 12, ST7735_RED);
+  st7735_fillRect(46, 100, 36, 12, ST7735_GREEN);
+  st7735_fillRect(82, 100, 36, 12, ST7735_BLUE);
+}
+
+void st7735_fillRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color)
+{
+  if (w == 0u || h == 0u || x >= ST7735_WIDTH || y >= ST7735_HEIGHT)
+  {
+    return;
+  }
+  if (x + w > ST7735_WIDTH)  { w = (uint16_t)(ST7735_WIDTH - x); }
+  if (y + h > ST7735_HEIGHT) { h = (uint16_t)(ST7735_HEIGHT - y); }
+
+  set_window(x, y, (uint16_t)(x + w - 1u), (uint16_t)(y + h - 1u));
+  pixels_begin();
+  for (uint32_t n = (uint32_t)w * h; n > 0u; n--)
+  {
+    pixel(color);
+  }
+  pixels_end();
+}
+
+void st7735_fillScreen(uint16_t color)
+{
+  st7735_fillRect(0, 0, ST7735_WIDTH, ST7735_HEIGHT, color);
+}
+
+static void draw_char(uint16_t x, uint16_t y, char c, uint16_t fg, uint16_t bg, uint8_t scale)
+{
+  if (c < 0x20 || c > 0x7E)
+  {
+    c = '?';
+  }
+  const uint8_t *glyph = font5x7[c - 0x20];
+  uint16_t w = (uint16_t)(6u * scale);
+  uint16_t h = (uint16_t)(8u * scale);
+
+  set_window(x, y, (uint16_t)(x + w - 1u), (uint16_t)(y + h - 1u));
+  pixels_begin();
+  for (uint16_t py = 0; py < h; py++)
+  {
+    uint8_t row = (uint8_t)(py / scale);          /* 0..6 = glyph rows, 7 = blank line */
+    for (uint16_t px = 0; px < w; px++)
+    {
+      uint8_t col = (uint8_t)(px / scale);        /* 0..4 = glyph columns, 5 = blank column */
+      uint8_t on = (col < 5u && row < 7u && ((glyph[col] >> row) & 1u));
+      pixel(on ? fg : bg);
+    }
+  }
+  pixels_end();
+}
+
+uint16_t st7735_drawString(uint16_t x, uint16_t y, const char *s, uint16_t fg, uint16_t bg, uint8_t scale)
+{
+  uint16_t x0 = x;
+  uint16_t cw = (uint16_t)(6u * scale);
+  uint16_t ch = (uint16_t)(8u * scale);
+
+  if (scale == 0u)
+  {
+    return x;
+  }
+  for (; *s != '\0'; s++)
+  {
+    if (*s == '\n' || x + cw > ST7735_WIDTH)
+    {
+      x = x0;
+      y = (uint16_t)(y + ch);
+      if (*s == '\n') { continue; }
+    }
+    if (y + ch > ST7735_HEIGHT)
+    {
+      break;
+    }
+    draw_char(x, y, *s, fg, bg, scale);
+    x = (uint16_t)(x + cw);
+  }
+  return x;
+}
+
+void st7735_printInfo(void)
+{
+  if (!is_ready)
+  {
+    printf("[ST7735] not initialised\r\n");
+    return;
+  }
+
+  char line[24];
+  uint32_t sec = HAL_GetTick() / 1000u;
+  snprintf(line, sizeof(line), "uptime %lus  ", (unsigned long)sec);
+  st7735_drawString(10, 125, line, ST7735_WHITE, ST7735_BLACK, 1);
+
+  printf("[ST7735] %ux%u RGB565, MADCTL=0x%02X, uptime shown on screen (%lu s)\r\n",
+         (unsigned)ST7735_WIDTH, (unsigned)ST7735_HEIGHT, (unsigned)ST7735_MADCTL, (unsigned long)sec);
+}

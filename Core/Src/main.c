@@ -28,6 +28,7 @@
 #include "at24c32.h"
 #include "button.h"
 #include "encoder.h"
+#include "st7735.h"
 
 /* USER CODE END Includes */
 
@@ -161,6 +162,7 @@ int main(void)
   at24c32_selftest();
   button_init();
   encoder_init();
+  st7735_init();
 
   uint32_t last_print = 0;
   /* USER CODE END 2 */
@@ -188,6 +190,7 @@ int main(void)
       at24c32_printInfo();
       button_printInfo();
       encoder_printInfo();
+      st7735_printInfo();
     }
   }
   /* USER CODE END 3 */

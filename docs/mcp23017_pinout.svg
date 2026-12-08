@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1150" viewBox="0 0 1220 1150" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<rect width="1220" height="1150" fill="#fff"/>
+<text x="610" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#111">MCP23017 - Pin-by-pin wiring (28-pin DIP, TOP VIEW)</text>
+<text x="610" y="56" text-anchor="middle" fill="#555">Hold the chip with the notch facing UP. The numbers on the gray legs are NOT printed on the real chip - count them as shown.</text>
+<rect x="560" y="150" width="180" height="740" rx="6" fill="#1f2937" stroke="#111" stroke-width="2"/>
+<path d="M632,150 A18,18 0 0 0 668,150 Z" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="650" y="136" text-anchor="middle" font-weight="700" fill="#b91c1c">NOTCH = TOP</text>
+<circle cx="578" cy="172" r="6" fill="#fff"/>
+<text x="590" y="177" fill="#fff" font-size="12">pin 1 dot</text>
+<text x="650" y="500" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">MCP23017</text>
+<text x="650" y="522" text-anchor="middle" fill="#9ca3af" font-size="12">16-bit I/O expander</text>
+<text x="650" y="540" text-anchor="middle" fill="#9ca3af" font-size="12">I2C addr 0x20</text>
+<path d="M580,280 V780" stroke="#fbbf24" stroke-width="3" fill="none"/><path d="M572,770 L580,786 L588,770 Z" fill="#fbbf24"/>
+<text x="594" y="590" fill="#fbbf24" font-size="12" transform="rotate(90 594 590)">count 1 to 14 going DOWN</text>
+<path d="M720,780 V280" stroke="#fbbf24" stroke-width="3" fill="none"/><path d="M712,290 L720,274 L728,290 Z" fill="#fbbf24"/>
+<text x="706" y="760" fill="#fbbf24" font-size="12" transform="rotate(-90 706 760)">count 15 to 28 going UP</text>
+<rect x="520" y="190" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="205" text-anchor="middle" font-weight="700" font-size="14" fill="#111">1</text>
+<text x="512" y="205" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB0</text>
+<path d="M330,200 H440" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="40" y="183" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="185" y="205" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 9 (OUT pin)</text>
+<rect x="520" y="240" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="255" text-anchor="middle" font-weight="700" font-size="14" fill="#111">2</text>
+<text x="512" y="255" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB1</text>
+<path d="M330,250 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="233" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="255" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="290" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="305" text-anchor="middle" font-weight="700" font-size="14" fill="#111">3</text>
+<text x="512" y="305" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB2</text>
+<path d="M330,300 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="283" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="305" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="340" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="355" text-anchor="middle" font-weight="700" font-size="14" fill="#111">4</text>
+<text x="512" y="355" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB3</text>
+<path d="M330,350 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="333" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="355" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="390" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="405" text-anchor="middle" font-weight="700" font-size="14" fill="#111">5</text>
+<text x="512" y="405" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB4</text>
+<path d="M330,400 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="383" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="405" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="440" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="455" text-anchor="middle" font-weight="700" font-size="14" fill="#111">6</text>
+<text x="512" y="455" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB5</text>
+<path d="M330,450 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="433" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="455" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="490" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="505" text-anchor="middle" font-weight="700" font-size="14" fill="#111">7</text>
+<text x="512" y="505" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB6</text>
+<path d="M330,500 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="483" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="505" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="540" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="555" text-anchor="middle" font-weight="700" font-size="14" fill="#111">8</text>
+<text x="512" y="555" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB7</text>
+<path d="M330,550 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="533" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="555" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="590" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="605" text-anchor="middle" font-weight="700" font-size="14" fill="#111">9</text>
+<text x="512" y="605" text-anchor="end" font-weight="700" font-size="14" fill="#111">VDD</text>
+<path d="M330,600 H460" stroke="#dc2626" stroke-width="2.2"/>
+<rect x="40" y="583" width="290" height="34" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="185" y="605" text-anchor="middle" fill="#111" font-weight="700">3V3  (+ 100 nF to GND)</text>
+<rect x="520" y="640" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="655" text-anchor="middle" font-weight="700" font-size="14" fill="#111">10</text>
+<text x="512" y="655" text-anchor="end" font-weight="700" font-size="14" fill="#111">VSS</text>
+<path d="M330,650 H460" stroke="#4b5563" stroke-width="2.2"/>
+<rect x="40" y="633" width="290" height="34" rx="5" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.8"/>
+<text x="185" y="655" text-anchor="middle" fill="#111" font-weight="700">GND</text>
+<rect x="520" y="690" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="705" text-anchor="middle" font-weight="700" font-size="14" fill="#111">11</text>
+<text x="512" y="705" text-anchor="end" font-weight="700" font-size="14" fill="#111">NC</text>
+<path d="M330,700 H460" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="683" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="705" text-anchor="middle" fill="#111">not connected</text>
+<rect x="520" y="740" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="755" text-anchor="middle" font-weight="700" font-size="14" fill="#111">12</text>
+<text x="512" y="755" text-anchor="end" font-weight="700" font-size="14" fill="#111">SCL</text>
+<path d="M330,750 H460" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="40" y="733" width="290" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="185" y="755" text-anchor="middle" fill="#111" font-weight="700">STM32 D15 (PB8) - I2C SCL</text>
+<rect x="520" y="790" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="805" text-anchor="middle" font-weight="700" font-size="14" fill="#111">13</text>
+<text x="512" y="805" text-anchor="end" font-weight="700" font-size="14" fill="#111">SDA</text>
+<path d="M330,800 H460" stroke="#16a34a" stroke-width="2.2"/>
+<rect x="40" y="783" width="290" height="34" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="185" y="805" text-anchor="middle" fill="#111" font-weight="700">STM32 D14 (PB9) - I2C SDA</text>
+<rect x="520" y="840" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="540" y="855" text-anchor="middle" font-weight="700" font-size="14" fill="#111">14</text>
+<text x="512" y="855" text-anchor="end" font-weight="700" font-size="14" fill="#111">NC</text>
+<path d="M330,850 H460" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="833" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="855" text-anchor="middle" fill="#111">not connected</text>
+<rect x="740" y="840" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="855" text-anchor="middle" font-weight="700" font-size="14" fill="#111">15</text>
+<text x="788" y="855" font-weight="700" font-size="14" fill="#111">A0</text>
+<path d="M825,850 H890" stroke="#4b5563" stroke-width="2.2"/>
+<rect x="890" y="833" width="290" height="34" rx="5" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.8"/>
+<text x="1035" y="855" text-anchor="middle" fill="#111" font-weight="700">GND</text>
+<rect x="740" y="790" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="805" text-anchor="middle" font-weight="700" font-size="14" fill="#111">16</text>
+<text x="788" y="805" font-weight="700" font-size="14" fill="#111">A1</text>
+<path d="M825,800 H890" stroke="#4b5563" stroke-width="2.2"/>
+<rect x="890" y="783" width="290" height="34" rx="5" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.8"/>
+<text x="1035" y="805" text-anchor="middle" fill="#111" font-weight="700">GND</text>
+<rect x="740" y="740" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="755" text-anchor="middle" font-weight="700" font-size="14" fill="#111">17</text>
+<text x="788" y="755" font-weight="700" font-size="14" fill="#111">A2</text>
+<path d="M825,750 H890" stroke="#4b5563" stroke-width="2.2"/>
+<rect x="890" y="733" width="290" height="34" rx="5" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.8"/>
+<text x="1035" y="755" text-anchor="middle" fill="#111" font-weight="700">GND</text>
+<rect x="740" y="690" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="705" text-anchor="middle" font-weight="700" font-size="14" fill="#111">18</text>
+<text x="788" y="705" font-weight="700" font-size="14" fill="#111">RESET</text>
+<path d="M840,700 H890" stroke="#dc2626" stroke-width="2.2"/>
+<rect x="890" y="683" width="290" height="34" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="1035" y="705" text-anchor="middle" fill="#111" font-weight="700">3V3  (REQUIRED!)</text>
+<rect x="740" y="640" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="655" text-anchor="middle" font-weight="700" font-size="14" fill="#111">19</text>
+<text x="788" y="655" font-weight="700" font-size="14" fill="#111">INTB</text>
+<path d="M840,650 H890" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="890" y="633" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="1035" y="655" text-anchor="middle" fill="#111">not connected</text>
+<rect x="740" y="590" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="605" text-anchor="middle" font-weight="700" font-size="14" fill="#111">20</text>
+<text x="788" y="605" font-weight="700" font-size="14" fill="#111">INTA</text>
+<path d="M840,600 H890" stroke="#9333ea" stroke-width="2.2"/>
+<rect x="890" y="583" width="290" height="34" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1035" y="605" text-anchor="middle" fill="#111" font-weight="700">STM32 D2 (PD14) - interrupt</text>
+<rect x="740" y="540" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="555" text-anchor="middle" font-weight="700" font-size="14" fill="#111">21</text>
+<text x="788" y="555" font-weight="700" font-size="14" fill="#111">GPA0</text>
+<path d="M840,550 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="533" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="555" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 1 (OUT pin)</text>
+<rect x="740" y="490" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="505" text-anchor="middle" font-weight="700" font-size="14" fill="#111">22</text>
+<text x="788" y="505" font-weight="700" font-size="14" fill="#111">GPA1</text>
+<path d="M840,500 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="483" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="505" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 2 (OUT pin)</text>
+<rect x="740" y="440" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="455" text-anchor="middle" font-weight="700" font-size="14" fill="#111">23</text>
+<text x="788" y="455" font-weight="700" font-size="14" fill="#111">GPA2</text>
+<path d="M840,450 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="433" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="455" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 3 (OUT pin)</text>
+<rect x="740" y="390" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="405" text-anchor="middle" font-weight="700" font-size="14" fill="#111">24</text>
+<text x="788" y="405" font-weight="700" font-size="14" fill="#111">GPA3</text>
+<path d="M840,400 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="383" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="405" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 4 (OUT pin)</text>
+<rect x="740" y="340" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="355" text-anchor="middle" font-weight="700" font-size="14" fill="#111">25</text>
+<text x="788" y="355" font-weight="700" font-size="14" fill="#111">GPA4</text>
+<path d="M840,350 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="333" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="355" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 5 (OUT pin)</text>
+<rect x="740" y="290" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="305" text-anchor="middle" font-weight="700" font-size="14" fill="#111">26</text>
+<text x="788" y="305" font-weight="700" font-size="14" fill="#111">GPA5</text>
+<path d="M840,300 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="283" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="305" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 6 (OUT pin)</text>
+<rect x="740" y="240" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="255" text-anchor="middle" font-weight="700" font-size="14" fill="#111">27</text>
+<text x="788" y="255" font-weight="700" font-size="14" fill="#111">GPA6</text>
+<path d="M840,250 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="233" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="255" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 7 (OUT pin)</text>
+<rect x="740" y="190" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
+<text x="760" y="205" text-anchor="middle" font-weight="700" font-size="14" fill="#111">28</text>
+<text x="788" y="205" font-weight="700" font-size="14" fill="#111">GPA7</text>
+<path d="M840,200 H890" stroke="#c2410c" stroke-width="2.2"/>
+<rect x="890" y="183" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="1035" y="205" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 8 (OUT pin)</text>
+<text x="40" y="120" font-weight="700" font-size="15" fill="#111">LEFT SIDE: pins 1-14</text>
+<text x="1180" y="120" text-anchor="end" font-weight="700" font-size="15" fill="#111">RIGHT SIDE: pins 15-28</text>
+<text x="40" y="140" fill="#555">(pin 1 = top-left, next to the dot)</text>
+<text x="1180" y="140" text-anchor="end" fill="#555">(pin 28 = top-right, pin 15 = bottom-right)</text>
+<rect x="40" y="925" width="1140" height="205" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="60" y="951" font-weight="700" font-size="15" fill="#92400e">How to find the pins on the real chip</text>
+<text x="60" y="977" fill="#222">1. Find the notch (half-circle cut) or the small dot on one short edge of the chip. Turn the chip so the notch is at the TOP.</text>
+<text x="60" y="999" fill="#222">2. Pin 1 is the first leg on the LEFT, right below the notch / next to the dot. Count DOWN the left side: 1, 2, 3 ... 14.</text>
+<text x="60" y="1021" fill="#222">3. Then go to the bottom of the RIGHT side and count UP: 15 (bottom-right) ... 28 (top-right).</text>
+<text x="60" y="1043" fill="#222">4. SCL (12) and SDA (13) are the 12th and 13th legs on the left, i.e. the 3rd and 2nd legs counting UP from the bottom-left corner (14 is NC).</text>
+<text x="60" y="1065" fill="#222">5. On a breadboard the chip straddles the center gap: left row = pins 1-14, right row = pins 15-28. Same numbering for SOIC-28 packages.</text>
+<text x="60" y="1087" fill="#222">6. Must-have connections: pin 9 to 3V3, pin 10 to GND, pin 18 (RESET) to 3V3, pins 15-17 (A0-A2) to GND. 100 nF capacitor between pins 9 and 10.</text>
+<text x="60" y="1109" fill="#222">7. Hall sensor A3144 (flat side toward you, legs down): left leg = VCC (5V), middle = GND, right leg = OUT -> the GPA/GPB pin of its slot.</text>
+</svg>
