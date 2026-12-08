@@ -22,7 +22,7 @@ ARCH=(-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard --specs=nano.sp
 DEFS=(-DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx)
 INCS=(-I"$ROOT/Core/Inc" -I"$ROOT/Drivers/STM32L4xx_HAL_Driver/Inc" -I"$ROOT/Drivers/STM32L4xx_HAL_Driver/Inc/Legacy"
       -I"$ROOT/Drivers/CMSIS/Device/ST/STM32L4xx/Include" -I"$ROOT/Drivers/CMSIS/Include"
-      -I"$ROOT/app" -I"$ROOT/devices")
+      -I"$ROOT/devices")
 CFLAGS=("${ARCH[@]}" "${DEFS[@]}" "${INCS[@]}" -std=gnu11 -g3 -O0 -ffunction-sections -fdata-sections -Wall)
 STRICT=(-Wextra -Wshadow -Wno-unused-parameter)
 
@@ -37,7 +37,7 @@ compile() {
 for f in "$ROOT"/Core/Src/*.c "$ROOT"/Drivers/STM32L4xx_HAL_Driver/Src/*.c; do
   compile "$f"
 done
-for f in "$ROOT"/app/*.c "$ROOT"/devices/*.c; do
+for f in "$ROOT"/devices/*.c; do
   compile "$f" "${STRICT[@]}"
 done
 "$CC" "${ARCH[@]}" "${DEFS[@]}" -g3 -x assembler-with-cpp -c "$ROOT/Core/Startup/startup_stm32l4s5vitx.s" -o "$OUT/obj/startup.o"

@@ -21,6 +21,13 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
+#include "i2c_bus.h"
+#include "mcp23017.h"
+#include "ds3231.h"
+#include "at24c32.h"
+#include "button.h"
+#include "encoder.h"
 
 /* USER CODE END Includes */
 
@@ -146,7 +153,16 @@ int main(void)
   MX_RTC_Init();
   MX_IWDG_Init();
   /* USER CODE BEGIN 2 */
+  printf("\r\n===== DoseSense sensor test =====\r\n");
 
+  i2c_bus_scan();
+  mcp23017_init();
+  ds3231_init();
+  at24c32_selftest();
+  button_init();
+  encoder_init();
+
+  uint32_t last_print = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -156,6 +172,23 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    button_poll();
+    encoder_poll();
+    HAL_IWDG_Refresh(&hiwdg);   /* IWDG timeout ~4 s (LSI 32 kHz / 64 * 2000) */
+
+    if (HAL_GetTick() - last_print >= 1000u)
+    {
+      last_print = HAL_GetTick();
+      printf("\r\n----- %lu ms -----\r\n", (unsigned long)last_print);
+
+      i2c_bus_scan();
+      i2c_bus_printInfo();
+      mcp23017_printInfo();
+      ds3231_printInfo();
+      at24c32_printInfo();
+      button_printInfo();
+      encoder_printInfo();
+    }
   }
   /* USER CODE END 3 */
 }
@@ -1093,6 +1126,13 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+/* printf -> USART1 (PB6/PB7), which is the ST-Link virtual COM port. */
+int __io_putchar(int ch)
+{
+  uint8_t c = (uint8_t)ch;
+  HAL_UART_Transmit(&huart1, &c, 1, 10);
+  return ch;
+}
 
 /* USER CODE END 4 */
 

@@ -1,1 +1,0 @@
-#define WS2812_DATASHEET "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf"
