@@ -14,8 +14,8 @@ extern I2C_HandleTypeDef hi2c1;
 
 /* 7-bit addresses. HAL functions expect them shifted left by 1. */
 #define I2C_ADDR_MCP23017  0x20u   /* MCP23017 datasheet, Fig. 3-6: 0100 A2 A1 A0, A2..A0 = GND */
-#define I2C_ADDR_SH1106    0x3Cu   /* SH1106 datasheet, "I2C-bus interface": 011110 SA0, SA0 = 0 */
 #define I2C_ADDR_AT24C32   0x57u   /* AT24C32 datasheet, "Device Addressing": 1010 A2 A1 A0, module jumpers open = 111 */
+/* Display is ST7735 TFT on software SPI (see st7735.h), not on I2C. */
 #define I2C_ADDR_DS3231    0x68u   /* DS3231 datasheet, "I2C Serial Data Bus": slave address 1101000 */
 
 void i2c_bus_scan(void);

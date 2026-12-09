@@ -41,6 +41,6 @@ void button_poll(void)
 
 void button_printInfo(void)
 {
-  printf("[BUTTON USER/PC13] %s  presses=%lu\r\n",
+  printf("[BUTTON pill button] %s  presses=%lu\r\n",
          stable_pressed ? "PRESSED" : "released", (unsigned long)press_count);
 }

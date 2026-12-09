@@ -17,7 +17,6 @@ static uint8_t found_count;
 
 static const struct { uint8_t addr; const char *name; } expected[] = {
   { I2C_ADDR_MCP23017, "MCP23017" },
-  { I2C_ADDR_SH1106,   "SH1106 OLED" },
   { I2C_ADDR_AT24C32,  "AT24C32 EEPROM" },
   { I2C_ADDR_DS3231,   "DS3231 RTC" },
 };
@@ -38,10 +37,10 @@ void i2c_bus_scan(void)
 }
 
 /* Does not touch the bus; only prints what the last i2c_bus_scan() stored.
- * The expected[] list is our BOM — OK/MISSING is the quick wiring check. */
+ * The expected[] list is I2C peripherals only (display is ST7735 on SPI, st7735_printInfo). */
 void i2c_bus_printInfo(void)
 {
-  printf("[I2C1] %u device(s):", found_count);
+  printf("[I2C1 bus] %u device(s):", found_count);
   for (uint8_t addr = I2C_FIRST_ADDR; addr <= I2C_LAST_ADDR; addr++)
   {
     if (found[addr])

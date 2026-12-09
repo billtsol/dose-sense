@@ -276,7 +276,7 @@ void st7735_printInfo(void)
 {
   if (!is_ready)
   {
-    printf("[ST7735] not initialised\r\n");
+    printf("[ST7735 TFT screen] not initialised\r\n");
     return;
   }
 
@@ -285,6 +285,6 @@ void st7735_printInfo(void)
   snprintf(line, sizeof(line), "uptime %lus  ", (unsigned long)sec);
   st7735_drawString(10, 125, line, ST7735_WHITE, ST7735_BLACK, 1);
 
-  printf("[ST7735] %ux%u RGB565, MADCTL=0x%02X, uptime shown on screen (%lu s)\r\n",
+  printf("[ST7735 TFT screen] OK  %ux%u RGB565, software SPI (A0-A4), MADCTL=0x%02X, uptime on panel %lu s\r\n",
          (unsigned)ST7735_WIDTH, (unsigned)ST7735_HEIGHT, (unsigned)ST7735_MADCTL, (unsigned long)sec);
 }

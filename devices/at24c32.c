@@ -55,15 +55,16 @@ void at24c32_printInfo(void)
   last_status = at24c32_read(0x0000, buf, sizeof(buf));
   if (last_status != HAL_OK)
   {
-    printf("[AT24C32] ERROR (HAL status %d)\r\n", (int)last_status);
+    printf("[AT24C32 memory] ERROR (HAL status %d)\r\n", (int)last_status);
     return;
   }
 
-  printf("[AT24C32] 0x0000:");
+  printf("[AT24C32 memory] 0x0000:");
   for (unsigned i = 0; i < sizeof(buf); i++)
   {
     printf(" %02X", buf[i]);
   }
   printf("  selftest@0x%04X %s\r\n", AT24C32_TEST_ADDR,
-         selftest_result < 0 ? "not run" : (selftest_result ? "PASS" : "FAIL"));
+         selftest_result < 0 ? "not run" :
+         (selftest_result ? "PASS" : "FAIL (write did not stick)"));
 }

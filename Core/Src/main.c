@@ -29,6 +29,8 @@
 #include "button.h"
 #include "encoder.h"
 #include "st7735.h"
+#include "ws2812.h"
+#include "buzzer.h"
 
 /* USER CODE END Includes */
 
@@ -163,6 +165,8 @@ int main(void)
   button_init();
   encoder_init();
   st7735_init();
+  ws2812_init();
+  buzzer_init();
 
   uint32_t last_print = 0;
   /* USER CODE END 2 */
@@ -176,21 +180,34 @@ int main(void)
     /* USER CODE BEGIN 3 */
     button_poll();
     encoder_poll();
+    ws2812_poll();
+    buzzer_poll();
     HAL_IWDG_Refresh(&hiwdg);   /* IWDG timeout ~4 s (LSI 32 kHz / 64 * 2000) */
 
-    if (HAL_GetTick() - last_print >= 1000u)
+    if (HAL_GetTick() - last_print >= 5000u)
     {
       last_print = HAL_GetTick();
-      printf("\r\n----- %lu ms -----\r\n", (unsigned long)last_print);
+      printf("\r\n----- %lu ms -----\r\n\r\n", (unsigned long)last_print);
 
       i2c_bus_scan();
       i2c_bus_printInfo();
-      mcp23017_printInfo();
-      ds3231_printInfo();
-      at24c32_printInfo();
-      button_printInfo();
-      encoder_printInfo();
+      printf("\r\n");
       st7735_printInfo();
+      printf("\r\n");
+      mcp23017_printInfo();
+      printf("\r\n");
+      ds3231_printInfo();
+      printf("\r\n");
+      at24c32_printInfo();
+      printf("\r\n");
+      button_printInfo();
+      printf("\r\n");
+      encoder_printInfo();
+      printf("\r\n");
+      ws2812_printInfo();
+      printf("\r\n");
+      buzzer_printInfo();
+      printf("\r\n");
     }
   }
   /* USER CODE END 3 */

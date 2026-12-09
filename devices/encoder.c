@@ -81,7 +81,7 @@ void encoder_poll(void)
 
 void encoder_printInfo(void)
 {
-  printf("[ENCODER] pos=%ld  CLK=%u DT=%u  SW=%s presses=%lu\r\n",
+  printf("[ENCODER rotation button] pos=%ld  CLK=%u DT=%u  SW=%s presses=%lu\r\n",
          (long)position, (prev_ab >> 1) & 1u, prev_ab & 1u,
          sw_stable ? "PRESSED" : "released", (unsigned long)sw_count);
 }

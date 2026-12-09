@@ -139,13 +139,13 @@ void ds3231_printInfo(void)
   if (last_status == HAL_OK) last_status = ds_read(DS3231_REG_STATUS, &status, 1);
   if (last_status != HAL_OK)
   {
-    printf("[DS3231] ERROR (HAL status %d)\r\n", (int)last_status);
+    printf("[DS3231 clock] ERROR (HAL status %d)\r\n", (int)last_status);
     return;
   }
 
   /* nano.specs printf has no %f, so print the quarter degrees as integer + fraction. */
   int abs_q = (tq < 0) ? -tq : tq;
-  printf("[DS3231] 20%02u-%02u-%02u %02u:%02u:%02u  Temp %s%d.%02d C  OSF=%u%s\r\n",
+  printf("[DS3231 clock] 20%02u-%02u-%02u %02u:%02u:%02u  Temp %s%d.%02d C  OSF=%u%s\r\n",
          t.year, t.month, t.date, t.hour, t.min, t.sec,
          (tq < 0) ? "-" : "", abs_q / 4, (abs_q % 4) * 25,
          (status & DS3231_OSF) ? 1u : 0u,

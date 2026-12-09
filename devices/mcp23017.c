@@ -89,11 +89,11 @@ void mcp23017_printInfo(void)
 
   if (open == 0xFFFF)
   {
-    printf("[MCP23017] ERROR (HAL status %d)\r\n", (int)last_status);
+    printf("[MCP23017 lid sensor] ERROR (HAL status %d)\r\n", (int)last_status);
     return;
   }
 
-  printf("[MCP23017] GPIOA=0x%02X GPIOB=0x%02X open_mask=0x%03X INTA(PD14)=%s\r\n",
+  printf("[MCP23017 lid sensor] GPIOA=0x%02X GPIOB=0x%02X open_mask=0x%03X INTA(PD14)=%s\r\n",
          raw_gpio[0], raw_gpio[1], open,
          HAL_GPIO_ReadPin(MCP_INT_GPIO_Port, MCP_INT_Pin) == GPIO_PIN_SET ? "HIGH" : "LOW");
 
