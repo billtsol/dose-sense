@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include <string.h>
 #include "i2c_bus.h"
 #include "mcp23017.h"
 #include "ds3231.h"
@@ -29,7 +30,7 @@
 #include "button.h"
 #include "encoder.h"
 #include "st7735.h"
-#include "ws2812.h"
+#include "led.h"
 #include "buzzer.h"
 
 /* USER CODE END Includes */
@@ -66,9 +67,6 @@ RTC_HandleTypeDef hrtc;
 SPI_HandleTypeDef hspi1;
 SPI_HandleTypeDef hspi3;
 
-TIM_HandleTypeDef htim2;
-DMA_HandleTypeDef hdma_tim2_ch1;
-
 UART_HandleTypeDef huart4;
 UART_HandleTypeDef huart1;
 UART_HandleTypeDef huart2;
@@ -96,11 +94,12 @@ static void MX_USART1_UART_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_USART3_UART_Init(void);
 static void MX_USB_OTG_FS_USB_Init(void);
-static void MX_TIM2_Init(void);
 static void MX_RTC_Init(void);
 static void MX_IWDG_Init(void);
 /* USER CODE BEGIN PFP */
-static void testing(void);
+static void testing(void) __attribute__((unused));
+static void program(void) __attribute__((unused));
+static void program2(void) __attribute__((unused));
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -112,7 +111,6 @@ static void testing(void)
 
   button_poll();
   encoder_poll();
-  ws2812_poll();
   buzzer_poll();
   HAL_IWDG_Refresh(&hiwdg);   /* IWDG timeout ~4 s (LSI 32 kHz / 64 * 2000) */
 
@@ -139,10 +137,159 @@ static void testing(void)
   printf("\r\n");
   encoder_printInfo();
   printf("\r\n");
-  ws2812_printInfo();
+  led_printInfo();
   printf("\r\n");
   buzzer_printInfo();
   printf("\r\n");
+}
+
+/* Screen shared by program() and program2(): title, today's date, next pill, slot 1 state. */
+static void screen_draw(const char *next_pill)
+{
+  st7735_fillScreen(ST7735_BLACK);
+  st7735_drawString(10, 8, "DoseSense", ST7735_WHITE, ST7735_BLACK, 2);
+  st7735_drawString(4, 40, "Today", ST7735_CYAN, ST7735_BLACK, 1);
+  st7735_drawString(4, 84, "Next pill", ST7735_CYAN, ST7735_BLACK, 1);
+  st7735_drawString(4, 96, next_pill, ST7735_YELLOW, ST7735_BLACK, 2);
+}
+
+/* Reads the DS3231 once a second and redraws the date only when it changes. */
+static void screen_update_date(void)
+{
+  static uint32_t last_date = 0;
+  static uint8_t first = 1;
+  static char shown_date[12] = "";
+  ds3231_time_t t;
+  char date[12];
+
+  if (!first && HAL_GetTick() - last_date < 1000u)
+  {
+    return;
+  }
+  first = 0;
+  last_date = HAL_GetTick();
+
+  if (ds3231_get_time(&t) == HAL_OK)
+  {
+    snprintf(date, sizeof(date), "%02u/%02u/20%02u",
+             (unsigned)t.date, (unsigned)t.month, (unsigned)t.year);
+  }
+  else
+  {
+    snprintf(date, sizeof(date), "--/--/----");
+  }
+  if (strcmp(date, shown_date) != 0)
+  {
+    strcpy(shown_date, date);
+    st7735_drawString(4, 52, shown_date, ST7735_WHITE, ST7735_BLACK, 2);
+  }
+}
+
+static void screen_show_slot1(uint8_t open)
+{
+  static int8_t shown_open = -1;
+
+  if ((int8_t)open != shown_open)
+  {
+    shown_open = (int8_t)open;
+    st7735_drawString(4, 136, open ? "Slot 1: OPEN  " : "Slot 1: closed",
+                      open ? ST7735_GREEN : ST7735_RED, ST7735_BLACK, 1);
+  }
+}
+
+/* An I2C error (0xFFFF) counts as closed. */
+static uint8_t hall1_open(void)
+{
+  uint16_t mask = mcp23017_read_open_mask();
+
+  return (mask != 0xFFFFu && (mask & 0x1u)) ? 1u : 0u;
+}
+
+/* Demo 1: next pill "Sunday 1". Slot 1 open -> green LED on, red LED and buzzer always off. */
+static void program(void)
+{
+  static uint8_t started = 0;
+  static uint32_t last_hall = 0;
+
+  HAL_IWDG_Refresh(&hiwdg);
+  buzzer_set(0);
+
+  if (!started)
+  {
+    started = 1;
+    screen_draw("Sunday 1");
+    last_hall = HAL_GetTick() - 100u;
+  }
+
+  screen_update_date();
+
+  if (HAL_GetTick() - last_hall >= 100u)
+  {
+    uint8_t open = hall1_open();
+
+    last_hall = HAL_GetTick();
+    led_green_set(open);
+    led_red_set(0);
+    screen_show_slot1(open);
+  }
+}
+
+/* Demo 2: next pill "Monday". Slot 1 open -> red LED on, green off, and on every opening
+   the buzzer beeps twice: 0.5 s on, 0.5 s off, 0.5 s on. Closed -> both LEDs off. */
+static void program2(void)
+{
+  static uint8_t started = 0;
+  static uint32_t last_hall = 0;
+  static uint8_t was_open = 0;
+  static uint8_t beeping = 0;
+  static uint32_t beep_start = 0;
+  uint32_t now = HAL_GetTick();
+
+  HAL_IWDG_Refresh(&hiwdg);
+
+  if (!started)
+  {
+    started = 1;
+    screen_draw("Monday");
+    last_hall = now - 100u;
+  }
+
+  screen_update_date();
+
+  if (now - last_hall >= 100u)
+  {
+    uint8_t open = hall1_open();
+
+    last_hall = now;
+    led_red_set(open);
+    led_green_set(0);
+    screen_show_slot1(open);
+    if (open && !was_open)
+    {
+      beeping = 1;
+      beep_start = now;
+    }
+    was_open = open;
+  }
+
+  if (beeping)
+  {
+    uint32_t t = now - beep_start;
+
+    if (t >= 1500u)
+    {
+      beeping = 0;
+      buzzer_set(0);
+    }
+    else
+    {
+      buzzer_set(t < 500u || t >= 1000u);
+    }
+  }
+  else
+  {
+    buzzer_set(0);
+  }
 }
 /* USER CODE END 0 */
 
@@ -190,11 +337,10 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_USB_Init();
-  MX_TIM2_Init();
   MX_RTC_Init();
   MX_IWDG_Init();
   /* USER CODE BEGIN 2 */
-  printf("\r\n===== DoseSense sensor test =====\r\n");
+  printf("\r\n===== DoseSense =====\r\n");
 
   i2c_bus_scan();
   mcp23017_init();
@@ -203,7 +349,7 @@ int main(void)
   button_init();
   encoder_init();
   st7735_init();
-  ws2812_init();
+  led_init();
   buzzer_init();
   /* USER CODE END 2 */
 
@@ -214,7 +360,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    testing();
+    program();     /* or program(); or testing(); for the sensor test */
   }
   /* USER CODE END 3 */
 }
@@ -693,65 +839,6 @@ static void MX_SPI3_Init(void)
 }
 
 /**
-  * @brief TIM2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM2_Init(void)
-{
-
-  /* USER CODE BEGIN TIM2_Init 0 */
-
-  /* USER CODE END TIM2_Init 0 */
-
-  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
-  TIM_MasterConfigTypeDef sMasterConfig = {0};
-  TIM_OC_InitTypeDef sConfigOC = {0};
-
-  /* USER CODE BEGIN TIM2_Init 1 */
-
-  /* USER CODE END TIM2_Init 1 */
-  htim2.Instance = TIM2;
-  htim2.Init.Prescaler = 0;
-  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 149;
-  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
-  if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
-  if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_TIM_PWM_Init(&htim2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
-  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sConfigOC.OCMode = TIM_OCMODE_PWM1;
-  sConfigOC.Pulse = 0;
-  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
-  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
-  if (HAL_TIM_PWM_ConfigChannel(&htim2, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN TIM2_Init 2 */
-
-  /* USER CODE END TIM2_Init 2 */
-  HAL_TIM_MspPostInit(&htim2);
-
-}
-
-/**
   * @brief UART4 Initialization Function
   * @param None
   * @retval None
@@ -975,9 +1062,6 @@ static void MX_DMA_Init(void)
   __HAL_RCC_DMA1_CLK_ENABLE();
 
   /* DMA interrupt init */
-  /* DMA1_Channel1_IRQn interrupt configuration */
-  HAL_NVIC_SetPriority(DMA1_Channel1_IRQn, 2, 0);
-  HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
   /* DMA1_Channel2_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel2_IRQn, 3, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel2_IRQn);
@@ -1007,11 +1091,11 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOE, ST25DV04K_RF_DISABLE_Pin|ISM43362_RST_Pin|ISM43362_SPI3_CSN_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, ARD_D10_Pin|SPBTLE_RF_RST_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, LED_RED_Pin|SPBTLE_RF_RST_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, BUZZER_Pin|ISM43362_BOOT0_Pin|ISM43362_WAKEUP_Pin|LED2_Pin
-                          |SPSGRF_915_SDN_Pin|ARD_D5_Pin|SPSGRF_915_SPI3_CSN_Pin, GPIO_PIN_RESET);
+                          |SPSGRF_915_SDN_Pin|LED_GREEN_Pin|SPSGRF_915_SPI3_CSN_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOD, SPBTLE_RF_SPI3_CSN_Pin|PMOD_RESET_Pin|PMOD_SPI2_SCK_Pin|STSAFE_A110_RESET_Pin, GPIO_PIN_RESET);
@@ -1044,8 +1128,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : ARD_D10_Pin SPBTLE_RF_RST_Pin */
-  GPIO_InitStruct.Pin = ARD_D10_Pin|SPBTLE_RF_RST_Pin;
+  /*Configure GPIO pins : LED_RED_Pin SPBTLE_RF_RST_Pin */
+  GPIO_InitStruct.Pin = LED_RED_Pin|SPBTLE_RF_RST_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -1077,9 +1161,9 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /*Configure GPIO pins : ISM43362_BOOT0_Pin ISM43362_WAKEUP_Pin LED2_Pin SPSGRF_915_SDN_Pin
-                           ARD_D5_Pin SPSGRF_915_SPI3_CSN_Pin */
+                           LED_GREEN_Pin SPSGRF_915_SPI3_CSN_Pin */
   GPIO_InitStruct.Pin = ISM43362_BOOT0_Pin|ISM43362_WAKEUP_Pin|LED2_Pin|SPSGRF_915_SDN_Pin
-                          |ARD_D5_Pin|SPSGRF_915_SPI3_CSN_Pin;
+                          |LED_GREEN_Pin|SPSGRF_915_SPI3_CSN_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -1148,6 +1232,8 @@ static void MX_GPIO_Init(void)
   HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 /* USER CODE BEGIN MX_GPIO_Init_2 */
+  /* The buzzer module sounds on LOW, so it must be HIGH before the slow I2C/TFT init. */
+  buzzer_set(0);
 /* USER CODE END MX_GPIO_Init_2 */
 }
 

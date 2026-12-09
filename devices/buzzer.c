@@ -9,9 +9,14 @@ static uint32_t on_since_ms;
 static uint32_t beep_count;
 static uint8_t  sounding;
 
+void buzzer_set(uint8_t on)
+{
+  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, on ? BUZZER_SOUND_LEVEL : BUZZER_QUIET_LEVEL);
+}
+
 void buzzer_init(void)
 {
-  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+  buzzer_set(0);
   last_beep_ms = HAL_GetTick();
   sounding = 0;
 }
@@ -24,7 +29,7 @@ void buzzer_poll(void)
   {
     if (now - on_since_ms >= BUZZER_ON_MS)
     {
-      HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+      buzzer_set(0);
       sounding = 0;
       last_beep_ms = now;   /* the 10 s of quiet start when the beep ends */
     }
@@ -36,7 +41,7 @@ void buzzer_poll(void)
     on_since_ms = now;
     sounding = 1;
     beep_count++;
-    HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_SET);
+    buzzer_set(1);
   }
 }
 

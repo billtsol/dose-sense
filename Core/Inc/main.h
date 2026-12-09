@@ -49,8 +49,6 @@ extern "C" {
 
 /* USER CODE END EM */
 
-void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
-
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
 
@@ -86,8 +84,8 @@ void Error_Handler(void);
 #define ARD_D1_GPIO_Port GPIOA
 #define ARD_D0_Pin GPIO_PIN_1
 #define ARD_D0_GPIO_Port GPIOA
-#define ARD_D10_Pin GPIO_PIN_2
-#define ARD_D10_GPIO_Port GPIOA
+#define LED_RED_Pin GPIO_PIN_2
+#define LED_RED_GPIO_Port GPIOA
 #define ENC_DT_Pin GPIO_PIN_3
 #define ENC_DT_GPIO_Port GPIOA
 #define ENC_CLK_Pin GPIO_PIN_4
@@ -186,8 +184,6 @@ void Error_Handler(void);
 #define SYS_JTMS_SWDIO_GPIO_Port GPIOA
 #define SYS_JTCK_SWCLK_Pin GPIO_PIN_14
 #define SYS_JTCK_SWCLK_GPIO_Port GPIOA
-#define WS2812_DIN_Pin GPIO_PIN_15
-#define WS2812_DIN_GPIO_Port GPIOA
 #define INTERNAL_SPI3_SCK_Pin GPIO_PIN_10
 #define INTERNAL_SPI3_SCK_GPIO_Port GPIOC
 #define INTERNAL_SPI3_MISO_Pin GPIO_PIN_11
@@ -212,8 +208,8 @@ void Error_Handler(void);
 #define STSAFE_A110_RESET_GPIO_Port GPIOD
 #define SYS_JTD0_SWO_Pin GPIO_PIN_3
 #define SYS_JTD0_SWO_GPIO_Port GPIOB
-#define ARD_D5_Pin GPIO_PIN_4
-#define ARD_D5_GPIO_Port GPIOB
+#define LED_GREEN_Pin GPIO_PIN_4
+#define LED_GREEN_GPIO_Port GPIOB
 #define SPSGRF_915_SPI3_CSN_Pin GPIO_PIN_5
 #define SPSGRF_915_SPI3_CSN_GPIO_Port GPIOB
 #define ST_LINK_UART1_TX_Pin GPIO_PIN_6
