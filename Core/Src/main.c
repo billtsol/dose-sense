@@ -100,12 +100,50 @@ static void MX_TIM2_Init(void);
 static void MX_RTC_Init(void);
 static void MX_IWDG_Init(void);
 /* USER CODE BEGIN PFP */
-
+static void testing(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* Runs the sensor test: polls every pass, prints every 5 s. */
+static void testing(void)
+{
+  static uint32_t last_print = 0;
 
+  button_poll();
+  encoder_poll();
+  ws2812_poll();
+  buzzer_poll();
+  HAL_IWDG_Refresh(&hiwdg);   /* IWDG timeout ~4 s (LSI 32 kHz / 64 * 2000) */
+
+  if (HAL_GetTick() - last_print < 5000u)
+  {
+    return;
+  }
+  last_print = HAL_GetTick();
+
+  printf("\r\n----- %lu ms -----\r\n\r\n", (unsigned long)last_print);
+
+  i2c_bus_scan();
+  i2c_bus_printInfo();
+  printf("\r\n");
+  st7735_printInfo();
+  printf("\r\n");
+  mcp23017_printInfo();
+  printf("\r\n");
+  ds3231_printInfo();
+  printf("\r\n");
+  at24c32_printInfo();
+  printf("\r\n");
+  button_printInfo();
+  printf("\r\n");
+  encoder_printInfo();
+  printf("\r\n");
+  ws2812_printInfo();
+  printf("\r\n");
+  buzzer_printInfo();
+  printf("\r\n");
+}
 /* USER CODE END 0 */
 
 /**
@@ -167,8 +205,6 @@ int main(void)
   st7735_init();
   ws2812_init();
   buzzer_init();
-
-  uint32_t last_print = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -178,37 +214,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    button_poll();
-    encoder_poll();
-    ws2812_poll();
-    buzzer_poll();
-    HAL_IWDG_Refresh(&hiwdg);   /* IWDG timeout ~4 s (LSI 32 kHz / 64 * 2000) */
-
-    if (HAL_GetTick() - last_print >= 5000u)
-    {
-      last_print = HAL_GetTick();
-      printf("\r\n----- %lu ms -----\r\n\r\n", (unsigned long)last_print);
-
-      i2c_bus_scan();
-      i2c_bus_printInfo();
-      printf("\r\n");
-      st7735_printInfo();
-      printf("\r\n");
-      mcp23017_printInfo();
-      printf("\r\n");
-      ds3231_printInfo();
-      printf("\r\n");
-      at24c32_printInfo();
-      printf("\r\n");
-      button_printInfo();
-      printf("\r\n");
-      encoder_printInfo();
-      printf("\r\n");
-      ws2812_printInfo();
-      printf("\r\n");
-      buzzer_printInfo();
-      printf("\r\n");
-    }
+    testing();
   }
   /* USER CODE END 3 */
 }

@@ -76,11 +76,10 @@ uint16_t mcp23017_read_open_mask(void)
     return 0xFFFF;
   }
 
-  /* A3144: output is LOW (transistor ON) when a South pole is near.
-     Source: A3141-A3144 datasheet, "Transfer characteristics" (B > BOP -> output ON).
-     Magnet near = lid closed = 0, so invert to get 1 = lid open. */
+  /* A3144 output goes LOW when the magnet is near. On this box that is the
+     closed lid, so the raw level is the open bit: 1 = open, 0 = closed. */
   uint16_t raw = (uint16_t)(raw_gpio[0] | ((raw_gpio[1] & 0x01u) << 8));
-  return (uint16_t)(~raw) & 0x01FFu;
+  return raw & 0x01FFu;
 }
 
 void mcp23017_printInfo(void)
