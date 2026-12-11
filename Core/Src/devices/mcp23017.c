@@ -55,9 +55,9 @@ void mcp23017_init(void)
   /* INTCON bit = 0 -> interrupt on change from the previous pin value (Register 3-5). */
   st |= mcp_write(MCP_INTCONA, 0x00);
   st |= mcp_write(MCP_INTCONB, 0x00);
-  /* GPINTEN bit = 1 -> interrupt-on-change enabled (Register 3-3). Slot 9 uses only GPB0. */
-  st |= mcp_write(MCP_GPINTENA, 0xFF);
-  st |= mcp_write(MCP_GPINTENB, 0x01);
+  /* GPINTEN bit = 1 -> interrupt-on-change enabled (Register 3-3). Only GPA0..GPA6 have sensors. */
+  st |= mcp_write(MCP_GPINTENA, 0x7F);
+  st |= mcp_write(MCP_GPINTENB, 0x00);
 
   /* Reading INTCAP clears a pending interrupt (Section 3.6.4 "Interrupt Logic"). */
   uint8_t dummy[2];
@@ -78,8 +78,7 @@ uint16_t mcp23017_read_open_mask(void)
 
   /* A3144 output goes LOW when the magnet is near. On this box that is the
      closed lid, so the raw level is the open bit: 1 = open, 0 = closed. */
-  uint16_t raw = (uint16_t)(raw_gpio[0] | ((raw_gpio[1] & 0x01u) << 8));
-  return raw & 0x01FFu;
+  return (uint16_t)(raw_gpio[0] & 0x7Fu);
 }
 
 void mcp23017_printInfo(void)
@@ -92,7 +91,7 @@ void mcp23017_printInfo(void)
     return;
   }
 
-  printf("[MCP23017 lid sensor] GPIOA=0x%02X GPIOB=0x%02X open_mask=0x%03X INTA(PD14)=%s\r\n",
+  printf("[MCP23017 lid sensor] GPIOA=0x%02X GPIOB=0x%02X open_mask=0x%02X INTA(PD14)=%s\r\n",
          raw_gpio[0], raw_gpio[1], open,
          HAL_GPIO_ReadPin(MCP_INT_GPIO_Port, MCP_INT_Pin) == GPIO_PIN_SET ? "HIGH" : "LOW");
 

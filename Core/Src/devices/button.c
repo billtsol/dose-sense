@@ -39,6 +39,18 @@ void button_poll(void)
   }
 }
 
+uint8_t button_take_press(void)
+{
+  static uint32_t taken_count;
+
+  if (press_count == taken_count)
+  {
+    return 0;
+  }
+  taken_count = press_count;
+  return 1;
+}
+
 void button_printInfo(void)
 {
   printf("[BUTTON pill button] %s  presses=%lu\r\n",

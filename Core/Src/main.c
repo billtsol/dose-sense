@@ -22,7 +22,6 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
-#include <string.h>
 #include "i2c_bus.h"
 #include "mcp23017.h"
 #include "ds3231.h"
@@ -32,11 +31,24 @@
 #include "st7735.h"
 #include "led.h"
 #include "buzzer.h"
+#include "dose_config.h"
+#include "dose_storage.h"
+#include "dose_alerts.h"
+#include "lid_monitor.h"
+#include "setup_menu.h"
+#include "run_mode.h"
+#include "esp_link.h"
 
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
+typedef enum
+{
+  APP_BOOT = 0,   /* load the setup from the EEPROM */
+  APP_SETUP,      /* box / time setup with the rotary encoder */
+  APP_RUN         /* normal operation */
+} app_mode_t;
 
 /* USER CODE END PTD */
 
@@ -74,6 +86,9 @@ UART_HandleTypeDef huart3;
 DMA_HandleTypeDef hdma_uart4_rx;
 
 /* USER CODE BEGIN PV */
+static app_mode_t    app_mode = APP_BOOT;
+static dose_config_t dose_config;          /* active setup, also saved in the EEPROM */
+static dose_config_t config_before_setup;  /* copy taken when the setup is opened from run mode */
 
 /* USER CODE END PV */
 
@@ -98,8 +113,7 @@ static void MX_RTC_Init(void);
 static void MX_IWDG_Init(void);
 /* USER CODE BEGIN PFP */
 static void testing(void) __attribute__((unused));
-static void program(void) __attribute__((unused));
-static void program2(void) __attribute__((unused));
+static void program(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -143,152 +157,61 @@ static void testing(void)
   printf("\r\n");
 }
 
-/* Screen shared by program() and program2(): title, today's date, next pill, slot 1 state. */
-static void screen_draw(const char *next_pill)
+/* Opens the box setup; from run mode the current setup is copied so run mode can see what changed. */
+static void enter_setup(void)
 {
-  st7735_fillScreen(ST7735_BLACK);
-  st7735_drawString(10, 8, "DoseSense", ST7735_WHITE, ST7735_BLACK, 2);
-  st7735_drawString(4, 40, "Today", ST7735_CYAN, ST7735_BLACK, 1);
-  st7735_drawString(4, 84, "Next pill", ST7735_CYAN, ST7735_BLACK, 1);
-  st7735_drawString(4, 96, next_pill, ST7735_YELLOW, ST7735_BLACK, 2);
+  config_before_setup = dose_config;
+  alerts_all_off();
+  setup_menu_start(&dose_config);
+  app_mode = APP_SETUP;
 }
 
-/* Reads the DS3231 once a second and redraws the date only when it changes. */
-static void screen_update_date(void)
-{
-  static uint32_t last_date = 0;
-  static uint8_t first = 1;
-  static char shown_date[12] = "";
-  ds3231_time_t t;
-  char date[12];
-
-  if (!first && HAL_GetTick() - last_date < 1000u)
-  {
-    return;
-  }
-  first = 0;
-  last_date = HAL_GetTick();
-
-  if (ds3231_get_time(&t) == HAL_OK)
-  {
-    snprintf(date, sizeof(date), "%02u/%02u/20%02u",
-             (unsigned)t.date, (unsigned)t.month, (unsigned)t.year);
-  }
-  else
-  {
-    snprintf(date, sizeof(date), "--/--/----");
-  }
-  if (strcmp(date, shown_date) != 0)
-  {
-    strcpy(shown_date, date);
-    st7735_drawString(4, 52, shown_date, ST7735_WHITE, ST7735_BLACK, 2);
-  }
-}
-
-static void screen_show_slot1(uint8_t open)
-{
-  static int8_t shown_open = -1;
-
-  if ((int8_t)open != shown_open)
-  {
-    shown_open = (int8_t)open;
-    st7735_drawString(4, 136, open ? "Slot 1: OPEN  " : "Slot 1: closed",
-                      open ? ST7735_GREEN : ST7735_RED, ST7735_BLACK, 1);
-  }
-}
-
-/* An I2C error (0xFFFF) counts as closed. */
-static uint8_t hall1_open(void)
-{
-  uint16_t mask = mcp23017_read_open_mask();
-
-  return (mask != 0xFFFFu && (mask & 0x1u)) ? 1u : 0u;
-}
-
-/* Demo 1: next pill "Sunday 1". Slot 1 open -> green LED on, red LED and buzzer always off. */
+/* DoseSense main program, called on every pass of the main loop.
+   Boot: valid setup in the EEPROM -> run mode, otherwise -> setup.
+   Setup: rotary encoder chooses boxes and times; DONE -> run mode.
+   Run: tracks today's pills; the USER button (B2) opens the setup again. */
 static void program(void)
 {
-  static uint8_t started = 0;
-  static uint32_t last_hall = 0;
+  HAL_IWDG_Refresh(&hiwdg);   /* IWDG timeout ~4 s (LSI 32 kHz / 64 * 2000) */
+  encoder_poll();
+  button_poll();
+  lid_monitor_poll();
+  alerts_poll();
+  esp_link_poll();
 
-  HAL_IWDG_Refresh(&hiwdg);
-  buzzer_set(0);
-
-  if (!started)
+  switch (app_mode)
   {
-    started = 1;
-    screen_draw("Sunday 1");
-    last_hall = HAL_GetTick() - 100u;
-  }
+    case APP_BOOT:
+      run_mode_start(&dose_config);
+      if (dose_storage_load_config(&dose_config) && dose_config_count_enabled(&dose_config) > 0u)
+      {
+        app_mode = APP_RUN;
+      }
+      else
+      {
+        enter_setup();
+      }
+      break;
 
-  screen_update_date();
+    case APP_SETUP:
+      (void)button_take_press();
+      if (setup_menu_run())
+      {
+        run_mode_resume_after_setup(&config_before_setup);
+        app_mode = APP_RUN;
+      }
+      break;
 
-  if (HAL_GetTick() - last_hall >= 100u)
-  {
-    uint8_t open = hall1_open();
-
-    last_hall = HAL_GetTick();
-    led_green_set(open);
-    led_red_set(0);
-    screen_show_slot1(open);
-  }
-}
-
-/* Demo 2: next pill "Monday". Slot 1 open -> red LED on, green off, and on every opening
-   the buzzer beeps twice: 0.5 s on, 0.5 s off, 0.5 s on. Closed -> both LEDs off. */
-static void program2(void)
-{
-  static uint8_t started = 0;
-  static uint32_t last_hall = 0;
-  static uint8_t was_open = 0;
-  static uint8_t beeping = 0;
-  static uint32_t beep_start = 0;
-  uint32_t now = HAL_GetTick();
-
-  HAL_IWDG_Refresh(&hiwdg);
-
-  if (!started)
-  {
-    started = 1;
-    screen_draw("Monday");
-    last_hall = now - 100u;
-  }
-
-  screen_update_date();
-
-  if (now - last_hall >= 100u)
-  {
-    uint8_t open = hall1_open();
-
-    last_hall = now;
-    led_red_set(open);
-    led_green_set(0);
-    screen_show_slot1(open);
-    if (open && !was_open)
-    {
-      beeping = 1;
-      beep_start = now;
-    }
-    was_open = open;
-  }
-
-  if (beeping)
-  {
-    uint32_t t = now - beep_start;
-
-    if (t >= 1500u)
-    {
-      beeping = 0;
-      buzzer_set(0);
-    }
-    else
-    {
-      buzzer_set(t < 500u || t >= 1000u);
-    }
-  }
-  else
-  {
-    buzzer_set(0);
+    case APP_RUN:
+      if (button_take_press())
+      {
+        enter_setup();
+        break;
+      }
+      (void)encoder_take_press();
+      (void)encoder_take_delta();
+      run_mode_run();
+      break;
   }
 }
 /* USER CODE END 0 */
@@ -351,6 +274,9 @@ int main(void)
   st7735_init();
   led_init();
   buzzer_init();
+  alerts_init();
+  lid_monitor_init();
+  esp_link_init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -360,7 +286,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    program();     /* or program(); or testing(); for the sensor test */
+    program();     /* or testing(); for the sensor test */
   }
   /* USER CODE END 3 */
 }

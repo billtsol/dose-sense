@@ -18,4 +18,9 @@ void encoder_init(void);
 void encoder_poll(void);       /* call as often as possible from the main loop */
 void encoder_printInfo(void);
 
+/* Detents turned since the last call (+ = clockwise, - = counter-clockwise). */
+int32_t encoder_take_delta(void);
+/* 1 once per push of the encoder knob (SW), then 0 until the next push. */
+uint8_t encoder_take_press(void);
+
 #endif

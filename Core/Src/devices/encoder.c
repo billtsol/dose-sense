@@ -79,6 +79,27 @@ void encoder_poll(void)
   }
 }
 
+int32_t encoder_take_delta(void)
+{
+  static int32_t taken_position;
+  int32_t delta = position - taken_position;
+
+  taken_position = position;
+  return delta;
+}
+
+uint8_t encoder_take_press(void)
+{
+  static uint32_t taken_count;
+
+  if (sw_count == taken_count)
+  {
+    return 0;
+  }
+  taken_count = sw_count;
+  return 1;
+}
+
 void encoder_printInfo(void)
 {
   printf("[ENCODER rotation button] pos=%ld  CLK=%u DT=%u  SW=%s presses=%lu\r\n",
