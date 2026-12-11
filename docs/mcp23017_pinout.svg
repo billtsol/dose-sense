@@ -17,9 +17,9 @@
 <rect x="520" y="190" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
 <text x="540" y="205" text-anchor="middle" font-weight="700" font-size="14" fill="#111">1</text>
 <text x="512" y="205" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB0</text>
-<path d="M330,200 H440" stroke="#c2410c" stroke-width="2.2"/>
-<rect x="40" y="183" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
-<text x="185" y="205" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 9 (OUT pin)</text>
+<path d="M330,200 H440" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="40" y="183" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="185" y="205" text-anchor="middle" fill="#111">not connected</text>
 <rect x="520" y="240" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
 <text x="540" y="255" text-anchor="middle" font-weight="700" font-size="14" fill="#111">2</text>
 <text x="512" y="255" text-anchor="end" font-weight="700" font-size="14" fill="#111">GPB1</text>
@@ -179,9 +179,9 @@
 <rect x="740" y="190" width="40" height="20" fill="#d1d5db" stroke="#4b5563" stroke-width="1.5"/>
 <text x="760" y="205" text-anchor="middle" font-weight="700" font-size="14" fill="#111">28</text>
 <text x="788" y="205" font-weight="700" font-size="14" fill="#111">GPA7</text>
-<path d="M840,200 H890" stroke="#c2410c" stroke-width="2.2"/>
-<rect x="890" y="183" width="290" height="34" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
-<text x="1035" y="205" text-anchor="middle" fill="#111" font-weight="700">Hall sensor slot 8 (OUT pin)</text>
+<path d="M840,200 H890" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="4 4"/>
+<rect x="890" y="183" width="290" height="34" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="1035" y="205" text-anchor="middle" fill="#111">not connected</text>
 <text x="40" y="120" font-weight="700" font-size="15" fill="#111">LEFT SIDE: pins 1-14</text>
 <text x="1180" y="120" text-anchor="end" font-weight="700" font-size="15" fill="#111">RIGHT SIDE: pins 15-28</text>
 <text x="40" y="140" fill="#555">(pin 1 = top-left, next to the dot)</text>
@@ -194,5 +194,5 @@
 <text x="60" y="1043" fill="#222">4. SCL (12) and SDA (13) are the 12th and 13th legs on the left, i.e. the 3rd and 2nd legs counting UP from the bottom-left corner (14 is NC).</text>
 <text x="60" y="1065" fill="#222">5. On a breadboard the chip straddles the center gap: left row = pins 1-14, right row = pins 15-28. Same numbering for SOIC-28 packages.</text>
 <text x="60" y="1087" fill="#222">6. Must-have connections: pin 9 to 3V3, pin 10 to GND, pin 18 (RESET) to 3V3, pins 15-17 (A0-A2) to GND. 100 nF capacitor between pins 9 and 10.</text>
-<text x="60" y="1109" fill="#222">7. Hall sensor A3144 (flat side toward you, legs down): left leg = VCC (5V), middle = GND, right leg = OUT -> the GPA/GPB pin of its slot.</text>
+<text x="60" y="1109" fill="#222">7. Hall sensor A3144 (flat side toward you, legs down): left leg = VCC (5V), middle = GND, right leg = OUT -> the GPA0-GPA6 pin of its box (7 sensors).</text>
 </svg>

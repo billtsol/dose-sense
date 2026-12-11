@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arr" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">DoseSense - Setup Menu Flow (rotary encoder only)</text>
+  <text x="600" y="60" text-anchor="middle" font-size="13" fill="#555">Turn = change the highlighted value. Push = confirm. Values wrap around at both ends.</text>
+
+  <!-- LIST -->
+  <rect x="60" y="110" width="250" height="250" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="185" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">LIST screen</text>
+  <g font-family="Consolas, monospace" font-size="15">
+    <text x="95" y="172" fill="#ca8a04">&gt;B1 08:00</text>
+    <text x="95" y="194" fill="#6b7280"> B2 --:--</text>
+    <text x="95" y="216" fill="#111"> B3 15:00</text>
+    <text x="95" y="238" fill="#6b7280"> B4 --:--</text>
+    <text x="95" y="260" fill="#6b7280"> ...</text>
+    <text x="95" y="282" fill="#6b7280"> B7 --:--</text>
+    <text x="95" y="304" fill="#16a34a"> DONE</text>
+  </g>
+  <text x="185" y="340" text-anchor="middle" font-size="12" fill="#555">turn: move cursor (8 rows)</text>
+
+  <!-- HOUR -->
+  <rect x="450" y="110" width="250" height="140" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="575" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">EDIT HOUR</text>
+  <text x="575" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="30"><tspan fill="#ca8a04">15</tspan>:00</text>
+  <text x="575" y="212" text-anchor="middle" font-size="12" fill="#555">turn: OFF, 00 ... 23</text>
+  <text x="575" y="232" text-anchor="middle" font-size="12" fill="#555">starts at saved time or 08:00</text>
+
+  <!-- MINUTE -->
+  <rect x="870" y="110" width="250" height="140" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="995" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">EDIT MINUTE</text>
+  <text x="995" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="30">15:<tspan fill="#ca8a04">00</tspan></text>
+  <text x="995" y="212" text-anchor="middle" font-size="12" fill="#555">turn: 00 ... 59</text>
+
+  <!-- decisions -->
+  <polygon points="575,310 655,360 575,410 495,360" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="575" y="356" text-anchor="middle" font-size="13" font-weight="700">hour =</text>
+  <text x="575" y="374" text-anchor="middle" font-size="13" font-weight="700">OFF?</text>
+
+  <polygon points="995,310 1085,360 995,410 905,360" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="995" y="352" text-anchor="middle" font-size="13" font-weight="700">time used by</text>
+  <text x="995" y="370" text-anchor="middle" font-size="13" font-weight="700">another box?</text>
+
+  <!-- actions -->
+  <rect x="450" y="470" width="250" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="575" y="500" text-anchor="middle" font-weight="700">Delete box</text>
+  <text x="575" y="520" text-anchor="middle" font-size="12" fill="#555">enabled = 0, save to EEPROM</text>
+
+  <rect x="870" y="470" width="250" height="70" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="995" y="500" text-anchor="middle" font-weight="700">Save box</text>
+  <text x="995" y="520" text-anchor="middle" font-size="12" fill="#555">enabled = 1, save to EEPROM</text>
+
+  <rect x="60" y="470" width="250" height="70" rx="10" fill="#ecfdf5" stroke="#15803d" stroke-width="2.5"/>
+  <text x="185" y="500" text-anchor="middle" font-weight="700" fill="#166534">RUN mode</text>
+  <text x="185" y="520" text-anchor="middle" font-size="12" fill="#555">today's record updated for changes</text>
+
+  <g stroke="#374151" stroke-width="2.2" fill="none">
+    <path d="M310,180 H448" marker-end="url(#arr)"/>
+    <path d="M575,250 V308" marker-end="url(#arr)"/>
+    <path d="M655,360 H780 V180 H868" marker-end="url(#arr)"/>
+    <path d="M575,410 V468" marker-end="url(#arr)"/>
+    <path d="M995,250 V308" marker-end="url(#arr)"/>
+    <path d="M995,410 V468" marker-end="url(#arr)"/>
+    <path d="M1085,360 H1150 V230 H1122" marker-end="url(#arr)"/>
+    <path d="M450,505 H380 V300 H312" marker-end="url(#arr)"/>
+    <path d="M995,540 V590 H360 V330 H312" marker-end="url(#arr)"/>
+    <path d="M185,360 V468" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="12.5">
+    <text x="320" y="170" font-weight="700">push on Box N</text>
+    <text x="587" y="285">push</text>
+    <text x="664" y="350" font-weight="700">no</text>
+    <text x="587" y="445" font-weight="700">yes</text>
+    <text x="1007" y="285">push</text>
+    <text x="1007" y="445" font-weight="700">no</text>
+    <text x="1092" y="350" font-weight="700">yes</text>
+    <text x="1060" y="300" fill="#b91c1c" font-size="12">"Time in use"</text>
+    <text x="388" y="420" fill="#555">back to list</text>
+    <text x="620" y="608" fill="#555">back to list (cursor stays on the box)</text>
+    <text x="197" y="405" font-weight="700">push on DONE</text>
+    <text x="197" y="423" fill="#555">(at least 1 box)</text>
+  </g>
+</svg>

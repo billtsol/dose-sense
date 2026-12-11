@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">DoseSense - Dose Window Timeline</text>
+  <text x="600" y="60" text-anchor="middle" font-size="13" fill="#555">Window = [dose time - 5 min, dose time + 30 min), cut short where the next dose's window starts</text>
+
+  <!-- Example A -->
+  <text x="40" y="105" font-size="16" font-weight="700">(a) Single dose: Box 2 at 15:00</text>
+  <rect x="120" y="130" width="210" height="44" fill="#e5e7eb"/>
+  <rect x="330" y="130" width="70" height="44" fill="#fde68a"/>
+  <rect x="400" y="130" width="420" height="44" fill="#bbf7d0"/>
+  <rect x="820" y="130" width="280" height="44" fill="#fecaca"/>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="225" y="157" fill="#374151">UPCOMING</text>
+    <text x="365" y="150" fill="#92400e">REMIN-</text>
+    <text x="365" y="166" fill="#92400e">DER</text>
+    <text x="610" y="157" fill="#166534">OPEN</text>
+    <text x="960" y="157" fill="#991b1b">CLOSED</text>
+  </g>
+  <!-- axis A -->
+  <path d="M120,190 H1100" stroke="#111" stroke-width="2"/>
+  <g stroke="#111" stroke-width="2">
+    <path d="M120,184 V196"/><path d="M330,184 V196"/><path d="M400,184 V196"/><path d="M470,184 V196"/>
+    <path d="M540,184 V196"/><path d="M820,184 V196"/><path d="M960,184 V196"/><path d="M1100,184 V196"/>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#111">
+    <text x="120" y="214">14:40</text><text x="330" y="214">14:55</text><text x="400" y="214">15:00</text>
+    <text x="470" y="214">15:05</text><text x="540" y="214">15:10</text><text x="820" y="214">15:30</text>
+    <text x="960" y="214">15:40</text><text x="1100" y="214">15:50</text>
+  </g>
+  <!-- beeps -->
+  <g fill="#d97706"><rect x="333" y="116" width="14" height="8"/><rect x="361" y="116" width="14" height="8"/><rect x="389" y="116" width="14" height="8"/></g>
+  <text x="330" y="110" font-size="11.5" fill="#92400e">3 x 1 s beep</text>
+  <!-- notes A -->
+  <g font-size="12.5" fill="#333">
+    <text x="330" y="245">Reminder starts, screen shows "TAKE NOW!"</text>
+    <text x="400" y="265">Opening Box 2 anywhere in yellow or green = TAKEN, green LED</text>
+    <text x="820" y="285">Still pending at 15:30 -> MISSED, screen moves to the next pill</text>
+  </g>
+  <path d="M330,198 V232" stroke="#92400e" stroke-dasharray="3 3"/>
+  <path d="M400,198 V252" stroke="#166534" stroke-dasharray="3 3"/>
+  <path d="M820,198 V272" stroke="#991b1b" stroke-dasharray="3 3"/>
+
+  <!-- Example B -->
+  <text x="40" y="340" font-size="16" font-weight="700">(b) Two close doses: Box 2 at 15:00 and Box 5 at 15:10</text>
+  <text x="40" y="378" font-size="13" font-weight="700">Box 2</text>
+  <rect x="120" y="360" width="210" height="30" fill="#e5e7eb"/>
+  <rect x="330" y="360" width="70" height="30" fill="#fde68a"/>
+  <rect x="400" y="360" width="70" height="30" fill="#bbf7d0"/>
+  <rect x="470" y="360" width="630" height="30" fill="#fecaca"/>
+  <text x="435" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">OPEN</text>
+  <text x="780" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">CLOSED (cut at 15:05 instead of 15:30)</text>
+
+  <text x="40" y="428" font-size="13" font-weight="700">Box 5</text>
+  <rect x="120" y="410" width="350" height="30" fill="#e5e7eb"/>
+  <rect x="470" y="410" width="70" height="30" fill="#fde68a"/>
+  <rect x="540" y="410" width="420" height="30" fill="#bbf7d0"/>
+  <rect x="960" y="410" width="140" height="30" fill="#fecaca"/>
+  <text x="750" y="430" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">OPEN until 15:40</text>
+
+  <path d="M120,455 H1100" stroke="#111" stroke-width="2"/>
+  <g stroke="#111" stroke-width="2">
+    <path d="M120,449 V461"/><path d="M330,449 V461"/><path d="M400,449 V461"/><path d="M470,449 V461"/>
+    <path d="M540,449 V461"/><path d="M820,449 V461"/><path d="M960,449 V461"/><path d="M1100,449 V461"/>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#111">
+    <text x="120" y="479">14:40</text><text x="330" y="479">14:55</text><text x="400" y="479">15:00</text>
+    <text x="470" y="479">15:05</text><text x="540" y="479">15:10</text><text x="820" y="479">15:30</text>
+    <text x="960" y="479">15:40</text><text x="1100" y="479">15:50</text>
+  </g>
+  <path d="M470,350 V445" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="478" y="352" font-size="12" fill="#4338ca">Box 5 window starts = Box 2 window ends</text>
+
+  <!-- legend -->
+  <g font-size="12.5">
+    <rect x="120" y="520" width="22" height="16" fill="#e5e7eb"/><text x="150" y="533">UPCOMING: opening the box = wrong box</text>
+    <rect x="500" y="520" width="22" height="16" fill="#fde68a"/><text x="530" y="533">REMINDER: dose time - 5 min</text>
+    <rect x="120" y="550" width="22" height="16" fill="#bbf7d0"/><text x="150" y="563">OPEN: up to dose time + 30 min</text>
+    <rect x="500" y="550" width="22" height="16" fill="#fecaca"/><text x="530" y="563">CLOSED: pending -> MISSED, opening = wrong box</text>
+  </g>
+  <text x="1100" y="590" text-anchor="end" font-size="11.5" fill="#777">Implemented in dose_schedule.c (minute resolution, a window always keeps at least the dose minute)</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <text x="550" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">DoseSense - Application State Machine</text>
+  <text x="550" y="60" text-anchor="middle" font-size="13" fill="#555">app_mode in main.c, advanced once per main-loop pass by program()</text>
+
+  <!-- initial -->
+  <circle cx="90" cy="290" r="12" fill="#111"/>
+  <path d="M102,290 H178" stroke="#374151" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="140" y="280" text-anchor="middle" font-size="12" fill="#555">reset</text>
+
+  <!-- BOOT -->
+  <rect x="180" y="235" width="200" height="110" rx="18" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/>
+  <text x="280" y="268" text-anchor="middle" font-size="18" font-weight="700">BOOT</text>
+  <text x="280" y="292" text-anchor="middle" font-size="12" fill="#444">run_mode_start()</text>
+  <text x="280" y="310" text-anchor="middle" font-size="12" fill="#444">dose_storage_load_config()</text>
+  <text x="280" y="328" text-anchor="middle" font-size="12" fill="#444">(one pass only)</text>
+
+  <!-- SETUP -->
+  <rect x="560" y="95" width="300" height="150" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="710" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">SETUP</text>
+  <text x="710" y="152" text-anchor="middle" font-size="12" fill="#444">setup_menu_run() every pass</text>
+  <text x="710" y="171" text-anchor="middle" font-size="12" fill="#444">rotary: choose box, hour, minute</text>
+  <text x="710" y="190" text-anchor="middle" font-size="12" fill="#444">each saved box -> EEPROM</text>
+  <text x="710" y="209" text-anchor="middle" font-size="12" fill="#444">alerts off, B2 presses ignored</text>
+  <text x="710" y="228" text-anchor="middle" font-size="12" fill="#444">lid events discarded</text>
+
+  <!-- RUN -->
+  <rect x="560" y="335" width="300" height="170" rx="18" fill="#ecfdf5" stroke="#15803d" stroke-width="2.5"/>
+  <text x="710" y="368" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">RUN</text>
+  <text x="710" y="392" text-anchor="middle" font-size="12" fill="#444">run_mode_run() every pass</text>
+  <text x="710" y="411" text-anchor="middle" font-size="12" fill="#444">clock, day change, missed doses</text>
+  <text x="710" y="430" text-anchor="middle" font-size="12" fill="#444">3-beep reminder at -5 min</text>
+  <text x="710" y="449" text-anchor="middle" font-size="12" fill="#444">lid events -> TAKEN / wrong box</text>
+  <text x="710" y="468" text-anchor="middle" font-size="12" fill="#444">DAY summary to ESP32</text>
+  <text x="710" y="487" text-anchor="middle" font-size="12" fill="#444">encoder input discarded</text>
+
+  <!-- transitions -->
+  <path d="M380,265 C460,230 480,180 558,170" stroke="#374151" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+  <text x="395" y="190" font-size="12.5" font-weight="700" fill="#5b21b6">no valid setup</text>
+  <text x="395" y="207" font-size="12" fill="#555">(blank / CRC error / 0 boxes)</text>
+
+  <path d="M380,320 C460,360 480,410 558,415" stroke="#374151" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+  <text x="395" y="395" font-size="12.5" font-weight="700" fill="#166534">valid setup,</text>
+  <text x="395" y="412" font-size="12" fill="#555">at least 1 box</text>
+
+  <path d="M780,247 V333" stroke="#374151" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+  <text x="792" y="280" font-size="12.5" font-weight="700" fill="#166534">push on DONE</text>
+  <text x="792" y="297" font-size="12" fill="#555">(at least 1 box set)</text>
+  <text x="735" y="314" font-size="11" fill="#555">resume_after_setup()</text>
+
+  <path d="M640,333 V247" stroke="#374151" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+  <text x="628" y="280" text-anchor="end" font-size="12.5" font-weight="700" fill="#5b21b6">USER button B2</text>
+  <text x="628" y="297" text-anchor="end" font-size="12" fill="#555">copy setup, alerts off,</text>
+  <text x="628" y="314" text-anchor="end" font-size="12" fill="#555">setup_menu_start()</text>
+
+  <!-- always -->
+  <rect x="900" y="200" width="175" height="200" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="987" y="225" text-anchor="middle" font-weight="700" fill="#92400e">Every pass</text>
+  <g font-size="12" fill="#333">
+    <text x="914" y="252">HAL_IWDG_Refresh()</text>
+    <text x="914" y="274">encoder_poll()</text>
+    <text x="914" y="296">button_poll()</text>
+    <text x="914" y="318">lid_monitor_poll()</text>
+    <text x="914" y="340">alerts_poll()</text>
+    <text x="914" y="362">esp_link_poll()</text>
+    <text x="914" y="384" fill="#777">(in all states)</text>
+  </g>
+</svg>

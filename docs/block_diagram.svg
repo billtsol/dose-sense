@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">DoseSense - System Block Diagram</text>
+  <text x="600" y="60" text-anchor="middle" font-size="13" fill="#555">7-box medication adherence monitor: sensing, timekeeping, user interface, alerts and Wi-Fi reporting</text>
+
+  <!-- STM32 -->
+  <rect x="440" y="250" width="320" height="250" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="3"/>
+  <text x="600" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#312e81">STM32L4S5VI</text>
+  <text x="600" y="306" text-anchor="middle" fill="#4338ca">B-L4S5I-IOT01A Discovery kit</text>
+  <g font-size="13" fill="#222" text-anchor="middle">
+    <text x="600" y="340">Arm Cortex-M4F, 120 MHz</text>
+    <text x="600" y="362">Setup menu / run mode / dose tracking</text>
+    <text x="600" y="384">Dose windows, reminders, alerts</text>
+    <text x="600" y="406">Today record + setup in EEPROM</text>
+    <text x="600" y="428">Independent watchdog (~4 s)</text>
+    <text x="600" y="460" fill="#555">printf debug: USART1 / ST-Link VCP</text>
+  </g>
+
+  <!-- Left: sensing and storage -->
+  <rect x="40" y="110" width="250" height="95" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="165" y="140" text-anchor="middle" font-weight="700">7 x A3144 Hall sensors</text>
+  <text x="165" y="162" text-anchor="middle" font-size="12.5" fill="#555">one per pill box, magnet in the lid</text>
+  <text x="165" y="182" text-anchor="middle" font-size="12.5" fill="#555">open-collector, 5 V supply</text>
+
+  <rect x="40" y="255" width="250" height="85" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="165" y="285" text-anchor="middle" font-weight="700">MCP23017 I/O expander</text>
+  <text x="165" y="307" text-anchor="middle" font-size="12.5" fill="#555">I2C 0x20, inputs GPA0-GPA6</text>
+  <text x="165" y="325" text-anchor="middle" font-size="12.5" fill="#555">internal pull-ups</text>
+
+  <rect x="40" y="395" width="250" height="95" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="165" y="425" text-anchor="middle" font-weight="700">DS3231 RTC + AT24C32</text>
+  <text x="165" y="447" text-anchor="middle" font-size="12.5" fill="#555">RTC 0x68, EEPROM 0x57</text>
+  <text x="165" y="467" text-anchor="middle" font-size="12.5" fill="#555">CR2032 backup battery</text>
+
+  <path d="M165,205 V253" stroke="#374151" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+  <text x="175" y="235" font-size="12" fill="#555">lid open = HIGH</text>
+
+  <!-- I2C bus -->
+  <path d="M340,295 V445" stroke="#2563eb" stroke-width="4" fill="none"/>
+  <path d="M290,297 H340" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M290,442 H340" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M340,370 H438" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="350" y="360" font-size="12.5" font-weight="700" fill="#2563eb">I2C1</text>
+  <text x="350" y="392" font-size="11.5" fill="#2563eb">PB8 SCL / PB9 SDA</text>
+  <path d="M290,322 H390 V280 H438" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr)"/>
+  <text x="350" y="273" font-size="11.5" fill="#9333ea">INTA -> PD14</text>
+
+  <!-- Top: inputs -->
+  <rect x="440" y="95" width="150" height="100" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="515" y="125" text-anchor="middle" font-weight="700">KY-040 encoder</text>
+  <text x="515" y="147" text-anchor="middle" font-size="12" fill="#555">CLK PA5, DT PA6</text>
+  <text x="515" y="165" text-anchor="middle" font-size="12" fill="#555">SW PA7 (push)</text>
+  <text x="515" y="183" text-anchor="middle" font-size="12" fill="#555">polled GPIO</text>
+
+  <rect x="610" y="95" width="150" height="100" rx="8" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+  <text x="685" y="125" text-anchor="middle" font-weight="700">USER button B2</text>
+  <text x="685" y="147" text-anchor="middle" font-size="12" fill="#555">PC13, on board</text>
+  <text x="685" y="165" text-anchor="middle" font-size="12" fill="#555">re-enter setup</text>
+
+  <path d="M515,195 V248" stroke="#374151" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M685,195 V248" stroke="#374151" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Right: outputs -->
+  <rect x="910" y="110" width="250" height="95" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="2"/>
+  <text x="1035" y="140" text-anchor="middle" font-weight="700">ST7735 1.8" TFT</text>
+  <text x="1035" y="162" text-anchor="middle" font-size="12.5" fill="#555">128 x 160, RGB565</text>
+  <text x="1035" y="182" text-anchor="middle" font-size="12.5" fill="#555">software SPI on PC1-PC5</text>
+
+  <rect x="910" y="255" width="250" height="85" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="1035" y="285" text-anchor="middle" font-weight="700">Active buzzer module</text>
+  <text x="1035" y="307" text-anchor="middle" font-size="12.5" fill="#555">PB0, LOW = sound</text>
+
+  <rect x="910" y="395" width="250" height="95" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="1035" y="425" text-anchor="middle" font-weight="700">Status LEDs</text>
+  <text x="1035" y="447" text-anchor="middle" font-size="12.5" fill="#16a34a">Green PB4 = correct box</text>
+  <text x="1035" y="467" text-anchor="middle" font-size="12.5" fill="#dc2626">Red PA2 = wrong box</text>
+
+  <path d="M760,300 H850 V157 H908" stroke="#c026d3" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+  <path d="M760,330 H908" stroke="#374151" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M760,440 H908" stroke="#374151" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="790" y="292" font-size="11.5" fill="#c026d3">SPI (bit-bang)</text>
+
+  <!-- Bottom: ESP32 and browser -->
+  <rect x="440" y="590" width="320" height="100" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/>
+  <text x="600" y="620" text-anchor="middle" font-size="16" font-weight="700">ESP32-C3 DevKit</text>
+  <text x="600" y="643" text-anchor="middle" font-size="12.5" fill="#555">UART bridge, NVS day history (60 days)</text>
+  <text x="600" y="663" text-anchor="middle" font-size="12.5" fill="#555">HTTP server on port 80</text>
+
+  <path d="M585,500 V588" stroke="#0e7490" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M615,588 V502" stroke="#0e7490" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="625" y="535" font-size="12.5" font-weight="700" fill="#0e7490">UART4 115200 8N1</text>
+  <text x="625" y="553" font-size="11.5" fill="#0e7490">PA0 TX -> GPIO4, PA1 RX &lt;- GPIO5</text>
+  <text x="440" y="535" font-size="11.5" fill="#0e7490">DAY summary -></text>
+  <text x="440" y="553" font-size="11.5" fill="#0e7490">&lt;- ACK, WIFI status</text>
+
+  <rect x="910" y="590" width="250" height="100" rx="10" fill="#f9fafb" stroke="#4b5563" stroke-width="2"/>
+  <text x="1035" y="622" text-anchor="middle" font-weight="700">Web browser</text>
+  <text x="1035" y="645" text-anchor="middle" font-size="12.5" fill="#555">phone / PC on the same Wi-Fi</text>
+  <text x="1035" y="665" text-anchor="middle" font-size="12.5" fill="#555">colored daily history table</text>
+  <path d="M760,640 H908" stroke="#374151" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#arr)"/>
+  <text x="834" y="630" text-anchor="middle" font-size="12" fill="#555">Wi-Fi / HTTP</text>
+
+  <!-- Power -->
+  <rect x="40" y="590" width="300" height="100" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <text x="190" y="620" text-anchor="middle" font-weight="700">Power</text>
+  <text x="190" y="643" text-anchor="middle" font-size="12.5" fill="#555">USB 5 V -> board regulator -> 3V3 logic</text>
+  <text x="190" y="663" text-anchor="middle" font-size="12.5" fill="#555">5 V for Hall sensors, common GND</text>
+  <text x="190" y="681" text-anchor="middle" font-size="12.5" fill="#555">ESP32-C3 on its own USB</text>
+
+  <text x="600" y="738" text-anchor="middle" font-size="12" fill="#777">Solid arrows: wired signals. Dashed purple: wired interrupt line (firmware polls the expander every 50 ms). Dashed grey: wireless.</text>
+</svg>

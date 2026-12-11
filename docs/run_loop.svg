@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1180" viewBox="0 0 1100 1180" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arr" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="1180" fill="#ffffff"/>
+  <text x="550" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">DoseSense - Run Mode Processing (one pass of run_mode_run)</text>
+  <text x="550" y="60" text-anchor="middle" font-size="13" fill="#555">Non-blocking: every step returns quickly, so the loop also keeps polling inputs, alerts and the UART</text>
+
+  <g text-anchor="middle">
+    <rect x="400" y="85" width="300" height="50" rx="25" fill="#ecfdf5" stroke="#15803d" stroke-width="2.5"/>
+    <text x="550" y="116" font-weight="700">run_mode_run()</text>
+
+    <rect x="400" y="165" width="300" height="56" rx="8" fill="#fff" stroke="#374151" stroke-width="2"/>
+    <text x="550" y="189" font-weight="700">read_clock()</text>
+    <text x="550" y="209" font-size="12" fill="#555">DS3231 every 250 ms, keep last good time</text>
+
+    <polygon points="550,250 640,290 550,330 460,290" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="550" y="295" font-size="13" font-weight="700">clock valid?</text>
+
+    <polygon points="550,360 650,400 550,440 450,400" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="550" y="398" font-size="13" font-weight="700">date changed /</text>
+    <text x="550" y="414" font-size="13" font-weight="700">first pass?</text>
+
+    <rect x="400" y="470" width="300" height="56" rx="8" fill="#fff" stroke="#374151" stroke-width="2"/>
+    <text x="550" y="494" font-weight="700">dose_today_expire_missed()</text>
+    <text x="550" y="514" font-size="12" fill="#555">window over and pending -> MISSED, save</text>
+
+    <rect x="400" y="556" width="300" height="56" rx="8" fill="#fff" stroke="#374151" stroke-width="2"/>
+    <text x="550" y="580" font-weight="700">handle_reminders()</text>
+    <text x="550" y="600" font-size="12" fill="#555">REMINDER window entered -> 3 beeps, once</text>
+
+    <rect x="400" y="642" width="300" height="56" rx="8" fill="#fff" stroke="#374151" stroke-width="2"/>
+    <text x="550" y="666" font-weight="700">handle_lids()</text>
+    <text x="550" y="686" font-size="12" fill="#555">lid_monitor_take_opened() + open mask</text>
+
+    <polygon points="550,728 660,768 550,808 440,768" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="550" y="764" font-size="13" font-weight="700">opened box = active</text>
+    <text x="550" y="780" font-size="13" font-weight="700">pending box?</text>
+
+    <rect x="400" y="850" width="300" height="56" rx="8" fill="#fff" stroke="#374151" stroke-width="2"/>
+    <text x="550" y="874" font-weight="700">handle_summary()</text>
+    <text x="550" y="894" font-size="12" fill="#555">ACK received -> summary_sent = 1, save</text>
+
+    <polygon points="550,936 670,976 550,1016 430,976" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="550" y="972" font-size="13" font-weight="700">all resolved and</text>
+    <text x="550" y="988" font-size="13" font-weight="700">not sent yet?</text>
+
+    <rect x="400" y="1050" width="300" height="56" rx="8" fill="#fff" stroke="#374151" stroke-width="2"/>
+    <text x="550" y="1074" font-weight="700">update_screen()</text>
+    <text x="550" y="1094" font-size="12" fill="#555">redraw only the parts that changed</text>
+  </g>
+
+  <!-- side actions -->
+  <g text-anchor="middle">
+    <rect x="760" y="262" width="280" height="56" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+    <text x="900" y="286" font-weight="700">draw empty frame, return</text>
+    <text x="900" y="306" font-size="12" fill="#555">retry on the next pass</text>
+
+    <rect x="760" y="365" width="300" height="72" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+    <text x="910" y="388" font-weight="700">handle_day_change()</text>
+    <text x="910" y="407" font-size="12" fill="#555">old day: pending -> MISSED, unsent summary sent</text>
+    <text x="910" y="425" font-size="12" fill="#555">new record: enabled boxes PENDING, save</text>
+
+    <rect x="760" y="740" width="300" height="56" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text x="910" y="764" font-weight="700" fill="#166534">TAKEN, green LED, save</text>
+    <text x="910" y="784" font-size="12" fill="#555">green while that lid stays open</text>
+
+    <rect x="60" y="740" width="300" height="56" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="210" y="764" font-weight="700" fill="#991b1b">wrong box</text>
+    <text x="210" y="784" font-size="12" fill="#555">red LED + buzzer while it stays open</text>
+
+    <rect x="760" y="948" width="300" height="56" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+    <text x="910" y="972" font-weight="700">esp_link_send_day_summary()</text>
+    <text x="910" y="992" font-size="12" fill="#555">DAY frame, wait for ACK</text>
+  </g>
+
+  <g stroke="#374151" stroke-width="2.2" fill="none">
+    <path d="M550,135 V163" marker-end="url(#arr)"/>
+    <path d="M550,221 V248" marker-end="url(#arr)"/>
+    <path d="M640,290 H758" marker-end="url(#arr)"/>
+    <path d="M550,330 V358" marker-end="url(#arr)"/>
+    <path d="M650,400 H758" marker-end="url(#arr)"/>
+    <path d="M910,437 V455 H550" />
+    <path d="M550,440 V468" marker-end="url(#arr)"/>
+    <path d="M550,526 V554" marker-end="url(#arr)"/>
+    <path d="M550,612 V640" marker-end="url(#arr)"/>
+    <path d="M550,698 V726" marker-end="url(#arr)"/>
+    <path d="M660,768 H758" marker-end="url(#arr)"/>
+    <path d="M440,768 H362" marker-end="url(#arr)"/>
+    <path d="M910,796 V828 H550"/>
+    <path d="M210,796 V828 H550"/>
+    <path d="M550,808 V848" marker-end="url(#arr)"/>
+    <path d="M550,906 V934" marker-end="url(#arr)"/>
+    <path d="M670,976 H758" marker-end="url(#arr)"/>
+    <path d="M910,1004 V1030 H550"/>
+    <path d="M550,1016 V1048" marker-end="url(#arr)"/>
+    <path d="M400,1078 H40 V110 H398" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="12.5" font-weight="700">
+    <text x="660" y="282">no</text>
+    <text x="560" y="350">yes</text>
+    <text x="664" y="392">yes</text>
+    <text x="560" y="462">no</text>
+    <text x="672" y="760">yes</text>
+    <text x="400" y="760">no</text>
+    <text x="682" y="968">yes</text>
+    <text x="560" y="1036">no</text>
+  </g>
+  <text x="50" y="600" font-size="12.5" fill="#555" transform="rotate(-90 50 600)">next main-loop pass</text>
+</svg>

@@ -124,14 +124,14 @@
     <text x="108" y="584" fill="#111">GND</text>
     <text x="108" y="604" fill="#111">GND</text>
   </g>
-  <text x="225" y="632" text-anchor="middle" fill="#7c2d12" font-size="12">GPA0-GPA7, GPB0  (to Hall sensors)</text>
-  <text x="225" y="646" text-anchor="middle" fill="#777" font-size="11">GPB1-7, INTB, NC: leave open</text>
+  <text x="225" y="632" text-anchor="middle" fill="#7c2d12" font-size="12">GPA0-GPA6  (to Hall sensors)</text>
+  <text x="225" y="646" text-anchor="middle" fill="#777" font-size="11">GPA7, GPB0-7, INTB, NC: leave open</text>
   <path d="M225,650 V700" stroke="#c2410c" stroke-width="3" fill="none"/>
   <path d="M217,692 L225,704 L233,692 Z" fill="#c2410c"/>
 
   <!-- ================= HALL SENSORS ================= -->
   <rect x="60" y="708" width="440" height="282" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
-  <text x="280" y="732" text-anchor="middle" font-weight="700" font-size="15">9x A3144 Hall sensors (one per slot)</text>
+  <text x="280" y="732" text-anchor="middle" font-weight="700" font-size="15">7x A3144 Hall sensors (one per box)</text>
 
   <!-- sensor symbol -->
   <rect x="90" y="750" width="110" height="70" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
@@ -152,7 +152,7 @@
     <text x="80" y="840" font-weight="700">Slot to MCP23017 pin:</text>
     <text x="80" y="858">Slot 1 -> GPA0 (21)    Slot 2 -> GPA1 (22)    Slot 3 -> GPA2 (23)</text>
     <text x="80" y="875">Slot 4 -> GPA3 (24)    Slot 5 -> GPA4 (25)    Slot 6 -> GPA5 (26)</text>
-    <text x="80" y="892">Slot 7 -> GPA6 (27)    Slot 8 -> GPA7 (28)    Slot 9 -> GPB0 (1)</text>
+    <text x="80" y="892">Slot 7 -> GPA6 (27)    GPA7 (28) and GPB0 (1): not connected</text>
     <text x="80" y="918" font-weight="700">Per sensor:</text>
     <text x="80" y="935">- 100 nF between VCC and GND, close to the sensor</text>
     <text x="80" y="952">- Output is open-collector: MCP internal pull-up (3.3 V) is used</text>
@@ -190,7 +190,7 @@
 
   <!-- ================= BUTTON (on-board USER button, no wiring) ================= -->
   <rect x="730" y="345" width="200" height="82" rx="6" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
-  <text x="830" y="364" text-anchor="middle" font-weight="700" font-size="13">"Pill taken" button</text>
+  <text x="830" y="364" text-anchor="middle" font-weight="700" font-size="13">"Setup" button</text>
   <text x="830" y="382" text-anchor="middle" fill="#0369a1" font-weight="700">USER button B2 (blue)</text>
   <text x="830" y="399" text-anchor="middle" fill="#555" font-size="12">on board, PC13 - no wiring</text>
   <text x="830" y="415" text-anchor="middle" fill="#777" font-size="11">active LOW (external pull-up)</text>
@@ -238,7 +238,7 @@
     <text x="560" y="916">2. Power the A3144 sensors from 5V (they need at least 4.5 V). Their open-collector output is pulled up to 3.3 V by the MCP.</text>
     <text x="560" y="936">3. All grounds are common: STM32, I2C modules, Hall sensors, encoder, buzzer, LEDs and the ESP32-C3.</text>
     <text x="560" y="956">4. UART is crossed: STM D1 (TX) -> ESP GPIO4 (RX), and STM D0 (RX) &lt;- ESP GPIO5 (TX).</text>
-    <text x="560" y="976">5. Encoder pins follow devices/encoder.h (D13 / D12 / D11), not the CubeMX labels (PA3 / PA4 / PB2).</text>
+    <text x="560" y="976">5. Encoder pins follow Core/Inc/encoder.h (D13 / D12 / D11), not the CubeMX labels (PA3 / PA4 / PB2).</text>
     <text x="560" y="996">6. DS3231 module (ZS-042) with a non-rechargeable CR2032: remove the charging diode or 200 Ohm resistor.</text>
     <text x="560" y="1016">7. I2C pull-ups are already on the DS3231 module, so no extra resistors are needed.</text>
     <text x="560" y="1036">8. ST7735 TFT: software SPI on A0-A4 (PC5..PC1), since D13/D12/D11 (SPI1) are used by the encoder. VCC and LED from 3V3.</text>
